@@ -1,326 +1,1515 @@
+<!-- GitHub Pages deployment: push to main branch, go to Settings > Pages, set source to main / root -->
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Seohyun Cho — Applied Mathematics & Statistics @ Stony Brook University" />
-    <title>Seohyun Cho — Portfolio</title>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Seohyun Cho | Quantitative Finance Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
+    :root {
+      --bg: #F9F7F4;
+      --surface: #FFFFFF;
+      --text: #18120A;
+      --text-2: #6A5844;
+      --text-3: #A08870;
+      --accent: #C4783C;
+      --accent-hover: #D4884C;
+      --accent-light: #FEF0E2;
+      --accent-dim: rgba(196,120,60,0.12);
+      --border: #EDE7DE;
+      --dark-bg: #3A2814;
+      --max: 820px;
+    }
 
-    <!-- Font Awesome 6 -->
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
-      crossorigin="anonymous"
-      referrerpolicy="no-referrer"
-    />
+    html { scroll-behavior: smooth; }
 
-    <link rel="stylesheet" href="style.css" />
-  </head>
-  <body>
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
 
-    <!-- Navigation -->
-    <nav class="top-nav">
-      <div class="nav-inner">
-        <a href="#about">About</a>
-        <a href="#projects">Projects</a>
-        <a href="#education">Education</a>
-        <a href="#contact">Contact</a>
-      </div>
-    </nav>
+    /* ── PROGRESS BAR ── */
+    #progress-bar {
+      position: fixed;
+      top: 0; left: 0;
+      height: 2.5px;
+      background: linear-gradient(90deg, var(--accent), #E8A060);
+      z-index: 400;
+      width: 0%;
+      transition: width 80ms linear;
+      pointer-events: none;
+      opacity: 0;
+    }
 
-    <div class="page-wrapper">
+    /* ── NAVBAR ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 300;
+      height: 58px;
+      background: rgba(249,247,244,0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid transparent;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 36px;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
 
-      <!-- Profile Section -->
-      <section class="profile-section">
+    nav.scrolled {
+      border-color: var(--border);
+      box-shadow: 0 2px 20px rgba(24,18,10,0.06);
+    }
 
-        <!-- Avatar -->
-        <img class="avatar" src="profile.png" alt="Seohyun Cho" />
+    .nav-brand {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: var(--text);
+      text-decoration: none;
+    }
 
-        <!-- Name & Title -->
-        <h1 class="profile-name">Seohyun Cho</h1>
-        <p class="profile-title">Applied Mathematics &amp; Statistics @ Stony Brook University</p>
+    .nav-links {
+      display: flex;
+      gap: 4px;
+      list-style: none;
+    }
 
-        <!-- Location -->
-        <p class="profile-location">
-          <i class="fa-solid fa-location-dot"></i>
-          Incheon, South Korea
-        </p>
+    .nav-links a {
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--text-2);
+      padding: 6px 10px;
+      border-radius: 6px;
+      position: relative;
+      transition: color 0.18s, background 0.18s;
+    }
 
-        <!-- Resume Button -->
-        <a href="resume.pdf" download class="resume-btn">
-          <i class="fa-solid fa-download"></i>
-          Resume
-        </a>
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -2px; left: 10px; right: 10px;
+      height: 1.5px;
+      background: var(--accent);
+      border-radius: 1px;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.25s cubic-bezier(0.4,0,0.2,1);
+    }
 
-        <!-- Social Icons -->
-        <div class="social-icons">
-          <a href="https://github.com/Siennacho" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="social-link">
-            <i class="fa-brands fa-github"></i>
-          </a>
-          <a href="https://www.linkedin.com/in/seohyun-cho-66b93a392/?locale=ko" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="social-link">
-            <i class="fa-brands fa-linkedin-in"></i>
-          </a>
-          <a href="mailto:siennacho06@gmail.com" aria-label="Email" class="social-link">
-            <i class="fa-solid fa-envelope"></i>
-          </a>
-          <a href="#" aria-label="Kaggle" class="social-link">
-            <i class="fa-brands fa-kaggle"></i>
-          </a>
-        </div>
+    .nav-links a.active::after { transform: scaleX(1); }
+    .nav-links a:hover::after  { transform: scaleX(1); opacity: 0.5; }
+    .nav-links a:hover { color: var(--accent); background: var(--accent-dim); }
+    .nav-links a.active { color: var(--accent); font-weight: 600; }
 
-        <!-- Bio -->
-        <p class="profile-bio">
-          Undergraduate student specializing in statistical modeling, machine learning, and financial data analysis.
-          Passionate about turning data into actionable insights.
-        </p>
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
 
-        <!-- Skills -->
-        <div class="skill-tags">
-          <span class="skill-tag">Python</span>
-          <span class="skill-tag">R</span>
-          <span class="skill-tag">Java</span>
-          <span class="skill-tag">Wolfram</span>
-        </div>
-      </section>
+    .hamburger span {
+      display: block;
+      width: 20px;
+      height: 2px;
+      background: var(--text);
+      border-radius: 2px;
+      transition: transform 0.25s, opacity 0.25s;
+    }
 
-      <!-- About Section -->
-      <section id="about" class="about-section">
-        <h2 class="section-heading">About</h2>
-        <div class="about-body">
-          <p>
-            I build data-driven web applications and systems with a focus on finance and real-world
-            problem solving. My work spans backend development, database design, and system-level
-            tools — including an asset management website and a Windows-based USB security system.
-          </p>
-          <p>
-            I'm currently deepening my expertise in backend architecture and secure systems, while
-            combining my background in Applied Mathematics and Statistics with programming to bridge
-            data and finance. I'm looking for opportunities in fintech and software engineering where
-            I can build meaningful products, grow as a developer, and apply both analytical and
-            engineering skills to real challenges.
-          </p>
-        </div>
-      </section>
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
-      <!-- Projects Section -->
-      <section id="projects" class="projects-section">
-        <h2 class="section-heading">Projects</h2>
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 58px; left: 0; right: 0;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      z-index: 299;
+      padding: 20px 36px 28px;
+      flex-direction: column;
+      gap: 18px;
+      box-shadow: 0 12px 32px rgba(24,18,10,0.1);
+    }
 
-        <!-- Engineering & Development -->
-        <p class="projects-sub">Engineering &amp; Development</p>
-        <div class="card-grid">
+    .mobile-menu.open { display: flex; }
 
-          <article class="project-card project-card--wide">
-            <div class="card-top">
-              <span class="card-category cat-fullstack">Full-Stack</span>
-              <a href="https://bestern.co.kr/" target="_blank" rel="noopener noreferrer" class="card-github-link" aria-label="Live site">
-                <i class="fa-solid fa-arrow-up-right-from-square"></i>
-              </a>
-            </div>
-            <h3 class="card-title">Bestern Asset Management Website</h3>
-            <p class="card-meta-line">Individual · Flask · HTML/CSS · Tailwind · SQLite/PostgreSQL</p>
-            <p class="card-desc">
-              Developed a full corporate website for an asset management company, including authentication,
-              a bulletin board system, and multi-language support.
+    .mobile-menu a {
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--text-2);
+      transition: color 0.18s;
+    }
+
+    .mobile-menu a:hover { color: var(--accent); }
+
+    /* ── LAYOUT ── */
+    main { padding-top: 58px; }
+
+    section { scroll-margin-top: 68px; }
+
+    .section-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 96px 36px;
+    }
+
+    section + section { border-top: 1px solid var(--border); }
+
+    /* Alternating section backgrounds */
+    #objective, #project, #contact { background: var(--surface); }
+    #resume, #experience { background: var(--bg); }
+
+    /* ── SECTION LABEL ── */
+    .section-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 40px;
+    }
+
+    .section-label::before {
+      content: '';
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .sec-num {
+      opacity: 0.45;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+    }
+
+    /* ── PAGE INTRO ANIMATION ── */
+    @keyframes introFadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes introFadeLeft {
+      from { opacity: 0; transform: translateX(32px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes introReveal {
+      from { opacity: 0; transform: scaleX(0); transform-origin: left; }
+      to   { opacity: 1; transform: scaleX(1); }
+    }
+
+    @keyframes navDrop {
+      from { opacity: 0; transform: translateY(-16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Navbar entrance */
+    nav {
+      animation: navDrop 0.55s cubic-bezier(0.4,0,0.2,1) 0.1s both;
+    }
+
+    /* Hero left column children stagger */
+    .hero-left .hero-eyebrow {
+      animation: introFadeUp 0.6s cubic-bezier(0.4,0,0.2,1) 0.25s both;
+    }
+
+    .hero-left .hero-name {
+      animation: introFadeUp 0.65s cubic-bezier(0.4,0,0.2,1) 0.38s both;
+    }
+
+    .hero-left .hero-bio {
+      animation: introFadeUp 0.65s cubic-bezier(0.4,0,0.2,1) 0.52s both;
+    }
+
+    .hero-left .hero-tags {
+      animation: introFadeUp 0.6s cubic-bezier(0.4,0,0.2,1) 0.65s both;
+    }
+
+    /* Hero right column (photo + caption) */
+    .hero-right {
+      animation: introFadeLeft 0.7s cubic-bezier(0.4,0,0.2,1) 0.45s both;
+    }
+
+    /* Video block */
+    .video-block {
+      animation: introFadeUp 0.6s cubic-bezier(0.4,0,0.2,1) 0.78s both;
+    }
+
+    /* Progress bar entrance */
+    #progress-bar {
+      animation: introFadeUp 0.4s ease 0.2s both;
+    }
+
+    /* ── FADE-IN ── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s cubic-bezier(0.4,0,0.2,1), transform 0.6s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    /* Staggered children */
+    .fade-child {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+      transition-delay: calc(var(--i, 0) * 80ms);
+    }
+
+    .fade-child.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── HERO ── */
+    #about {
+      background-color: #F8F4ED;
+      background-image:
+        linear-gradient(rgba(180,155,120,0.13) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(180,155,120,0.13) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    #about .section-inner { padding: 100px 36px 96px; }
+
+    /* Hero two-column layout */
+    .hero-two-col {
+      display: flex;
+      gap: 56px;
+      align-items: center;
+    }
+
+    .hero-left {
+      flex: 0 0 45%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .hero-right {
+      flex: 0 0 55%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-eyebrow {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 22px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .hero-name {
+      font-size: 62px;
+      font-weight: 700;
+      line-height: 1.05;
+      color: var(--text);
+      letter-spacing: -2px;
+      margin-bottom: 26px;
+    }
+
+    .hero-photo {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center top;
+      border: 2.5px solid rgba(196,120,60,0.45);
+      display: block;
+      margin-bottom: 16px;
+    }
+
+    .hero-photo-caption {
+      font-size: 12px;
+      color: var(--text-3);
+      text-align: center;
+      line-height: 1.6;
+    }
+
+    .hero-bio {
+      font-size: 16px;
+      line-height: 1.8;
+      color: var(--text-2);
+      margin-bottom: 28px;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .hero-tag {
+      font-size: 11px;
+      font-weight: 500;
+      padding: 4px 11px;
+      border-radius: 4px;
+      letter-spacing: 0.2px;
+    }
+
+    .tag-award {
+      background: rgba(196,145,30,0.1);
+      color: #8A6800;
+      border: 1px solid rgba(196,145,30,0.25);
+    }
+
+    .tag-skill {
+      background: rgba(196,120,60,0.1);
+      color: #8A4A18;
+      border: 1px solid rgba(196,120,60,0.25);
+    }
+
+    .tag-lang {
+      background: rgba(100,80,60,0.08);
+      color: #5A4030;
+      border: 1px solid rgba(100,80,60,0.18);
+    }
+
+    /* Elevator pitch */
+    .video-block { margin-top: 48px; }
+
+    .video-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .video-label::before {
+      content: '';
+      display: block;
+      width: 18px;
+      height: 1.5px;
+      background: var(--accent);
+    }
+
+    .video-wrapper {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid rgba(180,155,120,0.25);
+    }
+
+    .video-wrapper iframe {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      border: none;
+    }
+
+    /* ── OBJECTIVE ── */
+    .objective-role-block {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 24px 28px;
+      margin-bottom: 24px;
+      border-left: 3px solid var(--accent);
+    }
+
+    .objective-role {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.35;
+      margin-bottom: 4px;
+    }
+
+    .objective-role-sub {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-2);
+    }
+
+    /* ── BUTTONS ── */
+    .btn-outlined {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border: 1.5px solid var(--text);
+      background: transparent;
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      text-decoration: none;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-bottom: 32px;
+      position: relative;
+      overflow: hidden;
+      transition: color 0.3s, border-color 0.3s;
+    }
+
+    .btn-outlined::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--text);
+      transform: translateX(-102%);
+      transition: transform 0.35s cubic-bezier(0.4,0,0.2,1);
+      z-index: 0;
+    }
+
+    .btn-outlined:hover { color: #fff; border-color: var(--text); }
+    .btn-outlined:hover::before { transform: translateX(0); }
+    .btn-outlined > * { position: relative; z-index: 1; }
+
+    .objective-description {
+      font-size: 16px;
+      line-height: 1.85;
+      color: var(--text-2);
+    }
+
+    /* ── DOWNLOAD SECTIONS ── */
+    .doc-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 24px 28px;
+    }
+
+    .doc-card-info { flex: 1; }
+
+    .doc-thumb {
+      width: 52px;
+      height: 66px;
+      flex-shrink: 0;
+      background: var(--accent-light);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+    }
+
+    .doc-type-badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      background: var(--accent-light);
+      color: var(--accent);
+      border-radius: 4px;
+      margin-bottom: 8px;
+    }
+
+    .doc-card-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .doc-card-note {
+      font-size: 13.5px;
+      color: var(--text-2);
+    }
+
+    .btn-download {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 13px 24px;
+      background: var(--text);
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.2px;
+      text-decoration: none;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: color 0.3s;
+      white-space: nowrap;
+    }
+
+    .btn-download::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--accent);
+      transform: translateX(-102%);
+      transition: transform 0.35s cubic-bezier(0.4,0,0.2,1);
+      z-index: 0;
+    }
+
+    .btn-download:hover::before { transform: translateX(0); }
+    .btn-download > * { position: relative; z-index: 1; }
+
+    /* ── EXPERIENCE ── */
+    .exp-list { display: flex; flex-direction: column; }
+
+    .exp-item {
+      padding: 30px 16px 30px 28px;
+      border-left: 2px solid var(--border);
+      position: relative;
+      border-radius: 0 8px 8px 0;
+      transition: border-color 0.25s, background 0.25s;
+    }
+
+    .exp-item:hover {
+      border-color: var(--accent);
+      background: rgba(196,120,60,0.03);
+    }
+
+    .exp-item::before {
+      content: '';
+      position: absolute;
+      left: -6px;
+      top: 32px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--border);
+      border: 2px solid var(--bg);
+      box-shadow: 0 0 0 1.5px var(--border);
+      transition: background 0.25s, box-shadow 0.25s;
+    }
+
+    .exp-item:hover::before {
+      background: var(--accent);
+      box-shadow: 0 0 0 1.5px var(--accent);
+    }
+
+    .exp-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-bottom: 3px;
+    }
+
+    .exp-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .exp-period {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-3);
+      white-space: nowrap;
+      background: var(--accent-dim);
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    .exp-company {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+
+    .exp-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .exp-bullets li {
+      font-size: 14.5px;
+      line-height: 1.75;
+      color: var(--text-2);
+      padding-left: 16px;
+      position: relative;
+    }
+
+    .exp-bullets li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 9px;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--accent);
+      opacity: 0.65;
+    }
+
+    /* Project scroll pill hint */
+    @keyframes nudge {
+      0%, 100% { transform: translateX(0); }
+      50%       { transform: translateX(4px); }
+    }
+
+    .proj-scroll-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      color: var(--accent);
+      background: var(--accent-dim);
+      padding: 6px 14px;
+      border-radius: 20px;
+      margin-bottom: 20px;
+      margin-top: -20px;
+    }
+
+    .proj-scroll-hint svg { animation: nudge 1.4s ease-in-out infinite; }
+
+    /* Project scroll wrap with right-fade overlay */
+    .proj-scroll-outer {
+      position: relative;
+    }
+
+    .proj-scroll-outer::after {
+      content: '';
+      position: absolute;
+      top: 0; right: 0; bottom: 16px;
+      width: 60px;
+      background: linear-gradient(to right, transparent, var(--surface));
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* ── PROJECT HORIZONTAL SCROLL ── */
+    .proj-scroll-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scroll-snap-type: x mandatory;
+      display: flex;
+      gap: 14px;
+      padding-bottom: 16px;
+      margin: 0 -36px;
+      padding-left: 36px;
+      padding-right: 60px;
+      cursor: grab;
+    }
+
+    .proj-scroll-wrap:active { cursor: grabbing; }
+    .proj-scroll-wrap::-webkit-scrollbar { height: 3px; }
+    .proj-scroll-wrap::-webkit-scrollbar-track { background: var(--border); border-radius: 2px; }
+    .proj-scroll-wrap::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 2px; }
+
+    .proj-card {
+      flex-shrink: 0;
+      width: 286px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 22px;
+      scroll-snap-align: start;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.22s, box-shadow 0.22s, border-color 0.22s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .proj-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 36px rgba(24,18,10,0.1);
+      border-color: var(--accent);
+    }
+
+    .proj-card.is-featured {
+      width: 348px;
+      background: var(--surface);
+      border-color: var(--accent);
+    }
+
+    .proj-card.is-featured::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), #E8A060);
+    }
+
+    .proj-card.is-new { border-left: 3px solid var(--accent); }
+
+    .proj-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 4px;
+      align-self: flex-start;
+    }
+
+    .badge-featured { background: var(--accent); color: #fff; }
+    .badge-new      { background: var(--accent); color: #fff; }
+    .badge-done     { background: #EDFAEE; color: #1E7A28; border: 1px solid #B8E8BB; }
+    .badge-progress { background: var(--accent-light); color: #965020; border: 1px solid #F0C090; }
+
+    .proj-card-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.35;
+    }
+
+    .proj-card-sub {
+      font-size: 12px;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .proj-mini-stats {
+      display: flex;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      margin: 2px 0;
+    }
+
+    .proj-mini-stat {
+      flex: 1;
+      text-align: center;
+      padding: 10px 4px 8px;
+      border-right: 1px solid var(--border);
+    }
+
+    .proj-mini-stat:last-child { border-right: none; }
+
+    .proj-mini-num {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1;
+      display: block;
+      letter-spacing: -0.3px;
+    }
+
+    .proj-mini-lbl {
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--text-3);
+      display: block;
+      margin-top: 3px;
+    }
+
+    .proj-card-desc {
+      font-size: 13px;
+      line-height: 1.7;
+      color: var(--text-2);
+      flex: 1;
+    }
+
+    .proj-card-stack {
+      font-size: 11.5px;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .proj-card-cta {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: auto;
+      padding-top: 6px;
+      border-top: 1px solid var(--border);
+      transition: gap 0.2s;
+    }
+
+    .proj-card:hover .proj-card-cta { gap: 8px; }
+
+    /* ── CONTACT ── */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .contact-card {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 24px 22px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      text-decoration: none;
+      color: inherit;
+      background: var(--bg);
+      transition: transform 0.22s, box-shadow 0.22s, border-color 0.22s;
+    }
+
+    .contact-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 28px rgba(24,18,10,0.08);
+      border-color: var(--accent);
+    }
+
+    .contact-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: var(--accent-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+    }
+
+    .contact-card-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--text-3);
+    }
+
+    .contact-card-value {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      word-break: break-all;
+    }
+
+    .contact-card-cta {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: auto;
+      transition: gap 0.2s;
+    }
+
+    .contact-card:hover .contact-card-cta { gap: 7px; }
+
+    .contact-note {
+      font-size: 15px;
+      color: var(--text-2);
+      line-height: 1.8;
+      padding: 22px 26px;
+      border-left: 3px solid var(--accent);
+      background: var(--accent-light);
+      border-radius: 0 8px 8px 0;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #241608;
+      padding: 44px 36px;
+    }
+
+    .footer-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .footer-divider {
+      width: 32px;
+      height: 2px;
+      background: var(--accent);
+      opacity: 0.5;
+      border-radius: 2px;
+    }
+
+    .footer-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .footer-col-left {
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .footer-col-center {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .footer-col-right {
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+    }
+
+    .footer-name {
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #A07858;
+    }
+
+    .footer-copy {
+      font-size: 11.5px;
+      color: #2E1A08;
+      letter-spacing: 0.3px;
+    }
+
+    .footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 16px;
+      justify-content: center;
+    }
+
+    .footer-nav a {
+      font-size: 11.5px;
+      color: #5A3A20;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-nav a:hover { color: #E8A070; }
+
+    .footer-contact a {
+      display: block;
+      font-size: 12.5px;
+      color: #5A3A20;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-contact a:hover { color: #E8A070; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 680px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+
+      nav { padding: 0 24px; }
+      #about .section-inner { padding: 72px 24px 80px; }
+      .section-inner { padding: 72px 24px; }
+
+      .hero-two-col {
+        flex-direction: column;
+        gap: 0;
+      }
+
+      .hero-right {
+        order: -1;
+        margin-bottom: 28px;
+      }
+
+      .hero-name { font-size: 40px; letter-spacing: -1px; }
+
+      .hero-photo {
+        width: 120px;
+        height: 120px;
+        margin-bottom: 12px;
+      }
+
+      .doc-thumb { display: none; }
+      .doc-card { flex-direction: column; align-items: flex-start; }
+      .btn-download { width: 100%; justify-content: center; }
+
+      .contact-grid { grid-template-columns: 1fr; }
+
+      .proj-scroll-wrap {
+        margin: 0 -24px;
+        padding-left: 24px;
+        padding-right: 48px;
+      }
+
+      .proj-scroll-outer::after { display: none; }
+
+      .exp-item { padding-left: 20px; padding-right: 8px; }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 20px;
+      }
+
+      .footer-col-left,
+      .footer-col-right { align-items: center; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="progress-bar"></div>
+
+  <!-- ── NAVBAR ── -->
+  <nav id="navbar">
+    <a class="nav-brand" href="#about">Seohyun Cho</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#objective">Career Objective</a></li>
+      <li><a href="#resume">Resume</a></li>
+      <li><a href="#project">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#about" class="mobile-nav-link">About</a>
+    <a href="#objective" class="mobile-nav-link">Career Objective</a>
+    <a href="#resume" class="mobile-nav-link">Resume</a>
+    <a href="#project" class="mobile-nav-link">Projects</a>
+    <a href="#experience" class="mobile-nav-link">Experience</a>
+    <a href="#contact" class="mobile-nav-link">Contact</a>
+  </div>
+
+  <main>
+
+    <!-- ── HERO ── -->
+    <section id="about">
+      <div class="section-inner fade-in">
+
+        <div class="hero-two-col">
+          <!-- LEFT: text -->
+          <div class="hero-left">
+            <p class="hero-eyebrow">Portfolio &middot; Quantitative Finance</p>
+            <h1 class="hero-name">Seohyun Cho</h1>
+            <p class="hero-bio">
+              Hi, I'm Seohyun Cho, a second-year student at Stony Brook University studying Applied Mathematics
+              and Statistics. I am drawn to the intersection of mathematics and financial systems, and I am
+              particularly interested in how data-driven models can be used to manage risk and build more
+              systematic approaches to investing. This portfolio showcases my work in quantitative finance,
+              statistical modeling, and financial data analysis.
             </p>
-            <ul class="card-bullets">
-              <li>Implemented login, database persistence, and file upload functionality</li>
-              <li>Designed structured financial content pages and an admin-controlled posting system</li>
-            </ul>
-            <div class="card-tags">
-              <span class="card-tag">Flask</span>
-              <span class="card-tag">SQLite</span>
-              <span class="card-tag">PostgreSQL</span>
-              <span class="card-tag">Tailwind</span>
-              <span class="card-tag">HTML/CSS</span>
+            <div class="hero-tags">
+              <span class="hero-tag tag-award">Dean's Scholarship (Spring &ndash; Fall 2025)</span>
+              <span class="hero-tag tag-skill">Python</span>
+              <span class="hero-tag tag-skill">SQL</span>
+              <span class="hero-tag tag-skill">JavaScript</span>
+              <span class="hero-tag tag-skill">pandas / numpy / scipy</span>
+              <span class="hero-tag tag-lang">Korean (Native)</span>
+              <span class="hero-tag tag-lang">English (TOEFL 100)</span>
             </div>
-          </article>
-
-          <article class="project-card project-card--wide">
-            <div class="card-top">
-              <span class="card-category cat-system">System / Security</span>
-              <a href="https://github.com/Siennacho" target="_blank" rel="noopener noreferrer" class="card-github-link" aria-label="GitHub">
-                <i class="fa-brands fa-github"></i>
-              </a>
-            </div>
-            <h3 class="card-title">PortBlocker (USB Security System)</h3>
-            <p class="card-meta-line">Individual · Python · Windows Registry · WMI · Tkinter</p>
-            <p class="card-desc">
-              Built a Windows-based USB control system that blocks unauthorized storage devices
-              while allowing only approved devices.
-            </p>
-            <ul class="card-bullets">
-              <li>Implemented device filtering using registry policies and device IDs</li>
-              <li>Designed a monitoring system for real-time USB detection and control</li>
-            </ul>
-            <div class="card-tags">
-              <span class="card-tag">Python</span>
-              <span class="card-tag">Windows Registry</span>
-              <span class="card-tag">WMI</span>
-              <span class="card-tag">Tkinter</span>
-            </div>
-          </article>
-
-        </div>
-
-        <!-- Data Science & Research -->
-        <p class="projects-sub" style="margin-top: 36px;">Data Science &amp; Research</p>
-        <div class="card-grid">
-
-          <article class="project-card">
-            <div class="card-top">
-              <span class="card-category cat-ml">Machine Learning</span>
-              <a href="#" class="card-github-link" aria-label="GitHub">
-                <i class="fa-brands fa-github"></i>
-              </a>
-            </div>
-            <h3 class="card-title">Credit Card Fraud Detection <span class="card-wip">In Progress</span></h3>
-            <p class="card-desc">
-              Detecting fraudulent transactions on an imbalanced dataset using advanced classification techniques.
-            </p>
-            <ul class="card-bullets">
-              <li>Applying XGBoost with SMOTE to handle class imbalance</li>
-              <li>Performing feature engineering and threshold optimization</li>
-              <li>Evaluating performance using ROC-AUC and precision-recall metrics</li>
-            </ul>
-            <div class="card-tags">
-              <span class="card-tag">Python</span>
-              <span class="card-tag">XGBoost</span>
-              <span class="card-tag">SMOTE</span>
-              <span class="card-tag">ROC-AUC</span>
-            </div>
-          </article>
-
-          <article class="project-card">
-            <div class="card-top">
-              <span class="card-category cat-stat">Data Science / Social Impact</span>
-              <a href="#" class="card-github-link" aria-label="GitHub">
-                <i class="fa-brands fa-github"></i>
-              </a>
-            </div>
-            <h3 class="card-title">Why Do Youth Leave, and Where Do They Stay? <span class="card-wip">In Progress</span></h3>
-            <p class="card-meta-line">A Data-Driven Analysis of Youth Settlement Patterns in Korea · 2026 National Data Utilization Competition</p>
-            <p class="card-desc">
-              Analyzing youth migration patterns and regional conditions to evaluate settlement sustainability across Korea.
-            </p>
-            <ul class="card-bullets">
-              <li>Analyzing youth migration across 229 municipalities in Korea</li>
-              <li>Investigating relationships between regional conditions and settlement probability</li>
-              <li>Applying PCA, MixedLM, and clustering methods to identify high-retention regions</li>
-              <li>Using SHAP for model interpretability and policy-relevant insights</li>
-            </ul>
-            <div class="card-tags">
-              <span class="card-tag">Python</span>
-              <span class="card-tag">PCA</span>
-              <span class="card-tag">MixedLM</span>
-              <span class="card-tag">K-medoids</span>
-              <span class="card-tag">SHAP</span>
-              <span class="card-tag">Claude</span>
-              <span class="card-tag">Codex</span>
-              <span class="card-tag">Cursor</span>
-            </div>
-          </article>
-
-          <article class="project-card">
-            <div class="card-top">
-              <span class="card-category cat-finance">Quantitative Finance</span>
-              <a href="#" class="card-github-link" aria-label="GitHub">
-                <i class="fa-brands fa-github"></i>
-              </a>
-            </div>
-            <h3 class="card-title">Momentum-Based Stock Return Prediction Model <span class="card-wip">In Progress</span></h3>
-            <p class="card-meta-line">A Computational Approach Using Time Series Autocorrelation of Monthly Log Returns</p>
-            <p class="card-desc">
-              Designing a momentum-based predictive model using financial time series data.
-            </p>
-            <ul class="card-bullets">
-              <li>Analyzing autocorrelation structure of monthly log returns</li>
-              <li>Building predictive models using statistical and time series techniques</li>
-              <li>Evaluating return predictability and robustness</li>
-              <li>Exploring applications in systematic trading strategies</li>
-            </ul>
-            <div class="card-tags">
-              <span class="card-tag">Python</span>
-              <span class="card-tag">Time Series Analysis</span>
-              <span class="card-tag">Regression Modeling</span>
-            </div>
-          </article>
-
-          <article class="project-card">
-            <div class="card-top">
-              <span class="card-category cat-finance">Quantitative Finance</span>
-              <a href="#" class="card-github-link" aria-label="GitHub">
-                <i class="fa-brands fa-github"></i>
-              </a>
-            </div>
-            <h3 class="card-title">AI Infrastructure &amp; Energy Barbell Strategy</h3>
-            <p class="card-meta-line">Portfolio Optimization · HRP · Systematic Rebalancing</p>
-            <p class="card-desc">
-              Developed a quantitative portfolio optimization strategy using Hierarchical Risk Parity (HRP) and volatility-based rebalancing.
-            </p>
-            <ul class="card-bullets">
-              <li>Built a systematic barbell portfolio combining high-growth AI infrastructure stocks with defensive energy and industrial assets</li>
-              <li>Implemented dynamic monthly allocation using correlation clustering, volatility analysis, and risk-parity weighting logic</li>
-              <li>Evaluated portfolio performance against QQQ and SPY using Sharpe ratio, drawdown, and cumulative return analysis</li>
-            </ul>
-            <div class="card-tags">
-              <span class="card-tag">Quant Finance</span>
-              <span class="card-tag">Portfolio Optimization</span>
-              <span class="card-tag">HRP</span>
-              <span class="card-tag">Backtesting</span>
-              <span class="card-tag">Risk Management</span>
-            </div>
-          </article>
-
-        </div>
-      </section>
-
-      <!-- Education Section -->
-      <section id="education" class="education-section">
-        <h2 class="section-heading">Education</h2>
-        <div class="edu-card">
-          <div class="edu-left">
-            <div class="edu-school-row">
-              <img src="sbu-logo.png" alt="Stony Brook University" class="edu-logo" />
-              <p class="edu-school">Stony Brook University</p>
-            </div>
-            <p class="edu-degree">Applied Mathematics &amp; Statistics</p>
           </div>
-          <p class="edu-date">Expected Graduation: May 2026</p>
+          <!-- RIGHT: photo + caption -->
+          <div class="hero-right">
+            <img class="hero-photo" src="assets/SeohyunCho.jpeg" alt="Seohyun Cho" />
+            <p class="hero-photo-caption">
+              B.S. Applied Mathematics &amp; Statistics<br>
+              Stony Brook University &middot; Expected May 2028
+            </p>
+          </div>
         </div>
-      </section>
 
-      <!-- Contact Section -->
-      <section id="contact" class="contact-section">
-        <h2 class="section-heading">Contact</h2>
-        <p class="contact-desc">Feel free to reach out through the links below.</p>
-        <div class="contact-links">
-          <a href="https://github.com/Siennacho" target="_blank" rel="noopener noreferrer" class="contact-icon-btn" aria-label="GitHub">
-            <i class="fa-brands fa-github"></i>
-          </a>
-          <a href="https://www.linkedin.com/in/seohyun-cho-66b93a392/?locale=ko" target="_blank" rel="noopener noreferrer" class="contact-icon-btn" aria-label="LinkedIn">
-            <i class="fa-brands fa-linkedin-in"></i>
-          </a>
-          <a href="mailto:siennacho06@gmail.com" class="contact-icon-btn" aria-label="Email">
-            <i class="fa-solid fa-envelope"></i>
+        <div class="video-block">
+          <p class="video-label">Elevator Pitch</p>
+          <div class="video-wrapper">
+            <iframe
+              src="https://www.youtube.com/embed/HcaoxBa6nFI"
+              title="Seohyun Cho &ndash; Elevator Pitch"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── CAREER OBJECTIVE ── -->
+    <section id="objective">
+      <div class="section-inner fade-in">
+        <p class="section-label"><span class="sec-num">01 /</span> Career Objective</p>
+        <p class="objective-description">
+          I am interested in quantitative finance, statistical modeling, and financial data analysis.
+          My background in applied mathematics and hands-on project experience in portfolio optimization,
+          time series forecasting, and machine learning align with roles in quantitative research,
+          financial data analytics, and systematic investment strategy.
+        </p>
+      </div>
+    </section>
+
+    <!-- ── RESUME ── -->
+    <section id="resume">
+      <div class="section-inner fade-in">
+        <p class="section-label"><span class="sec-num">02 /</span> Resume</p>
+        <div class="doc-card">
+          <div class="doc-thumb">
+            <svg width="22" height="26" viewBox="0 0 22 26" fill="none"><path d="M3 2h11l5 5v17a1 1 0 01-1 1H3a1 1 0 01-1-1V3a1 1 0 011-1z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 2v5h5M6 11h10M6 15h10M6 19h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+          <div class="doc-card-info">
+            <span class="doc-type-badge">PDF</span>
+            <p class="doc-card-title">Seohyun Cho &mdash; Resume</p>
+            <p class="doc-card-note">General resume.</p>
+          </div>
+          <a class="btn-download" href="assets/Resume_Seohyun_Cho_Master.pdf" download>
+            <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M7.5 2v8M4 7.5l3.5 3.5 3.5-3.5M2.5 13h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Download</span>
           </a>
         </div>
-      </section>
+      </div>
+    </section>
 
+    <!-- ── PROJECTS ── -->
+    <section id="project">
+      <div class="section-inner fade-in">
+        <p class="section-label"><span class="sec-num">03 /</span> Projects</p>
+        <div class="proj-scroll-hint">
+          Scroll or drag to explore all projects
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+
+        <div class="proj-scroll-outer">
+        <div class="proj-scroll-wrap" id="projScroll">
+
+          <a class="proj-card is-featured" href="https://github.com/Siennacho" target="_blank" rel="noopener noreferrer">
+            <span class="proj-badge badge-featured">Featured</span>
+            <p class="proj-card-title">HRP-Based Barbell Portfolio Strategy</p>
+            <p class="proj-card-sub">SBU Algorithmic Trading Program &mdash; May 2025</p>
+            <div class="proj-mini-stats">
+              <div class="proj-mini-stat">
+                <span class="proj-mini-num">1.61</span>
+                <span class="proj-mini-lbl">Sharpe</span>
+              </div>
+              <div class="proj-mini-stat">
+                <span class="proj-mini-num">+374.8%</span>
+                <span class="proj-mini-lbl">Return</span>
+              </div>
+              <div class="proj-mini-stat">
+                <span class="proj-mini-num">-32.3%</span>
+                <span class="proj-mini-lbl">Drawdown</span>
+              </div>
+            </div>
+            <p class="proj-card-desc">AI Infrastructure and Energy Barbell using HRP with hierarchical clustering and inverse-volatility weighting across 10 U.S. equities. Volatility regime trigger auto-shifts allocation Tech &rarr; Energy.</p>
+            <span class="proj-card-stack">Python &bull; pandas &bull; numpy &bull; scipy</span>
+            <span class="proj-card-cta">View on GitHub <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 9.5l7-7M9.5 2.5H3M9.5 2.5v6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </a>
+
+          <a class="proj-card is-new" href="https://github.com/Siennacho" target="_blank" rel="noopener noreferrer">
+            <span class="proj-badge badge-new">New</span>
+            <p class="proj-card-title">Momentum-Based Stock Return Prediction Model</p>
+            <p class="proj-card-desc">Investigating short-term return predictability via ACF/PACF of monthly log returns (Lo &amp; MacKinlay 1990). ARMA-based forecasting framework vs. random walk benchmark, grounded in EMH literature.</p>
+            <span class="proj-card-stack">Python &bull; statsmodels &bull; pandas</span>
+            <span class="proj-card-cta">GitHub <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 9.5l7-7M9.5 2.5H3M9.5 2.5v6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </a>
+
+          <a class="proj-card is-new" href="https://github.com/Siennacho" target="_blank" rel="noopener noreferrer">
+            <span class="proj-badge badge-new">New</span>
+            <p class="proj-card-title">Credit Card Fraud Detection</p>
+            <p class="proj-card-desc">ML pipeline on highly imbalanced financial dataset (284,807 transactions, 0.17% fraud rate). Precision-Recall threshold optimization, prioritizing Recall given class imbalance context.</p>
+            <span class="proj-card-stack">Python &bull; scikit-learn &bull; Kaggle</span>
+            <span class="proj-card-cta">GitHub <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 9.5l7-7M9.5 2.5H3M9.5 2.5v6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </a>
+
+          <a class="proj-card is-new" href="https://github.com/Siennacho" target="_blank" rel="noopener noreferrer">
+            <span class="proj-badge badge-new">New</span>
+            <p class="proj-card-title">Lipsync &mdash; Cosmetic Recommendation Service</p>
+            <p class="proj-card-desc">Flask web service with custom weighted scoring algorithm for product recommendation; Sentence Transformers multilingual embeddings for cosine similarity-based search.</p>
+            <span class="proj-card-stack">Flask &bull; Sentence Transformers &bull; Python</span>
+            <span class="proj-card-cta">GitHub <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 9.5l7-7M9.5 2.5H3M9.5 2.5v6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </a>
+
+          <a class="proj-card" href="https://bestern.co.kr" target="_blank" rel="noopener noreferrer">
+            <span class="proj-badge badge-done">Deployed</span>
+            <p class="proj-card-title">Asset Management Webpage</p>
+            <p class="proj-card-desc">Flask-based company site for Bestern Asset Management with admin session access control, CRUD bulletin board, and file uploads. SQLite to PostgreSQL migration with Gunicorn WSGI; bilingual (KO/EN) SSR.</p>
+            <span class="proj-card-stack">Flask &bull; PostgreSQL &bull; Tailwind CSS</span>
+            <span class="proj-card-cta">bestern.co.kr <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 9.5l7-7M9.5 2.5H3M9.5 2.5v6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </a>
+
+          <a class="proj-card" href="https://github.com/Siennacho/PortBlocker" target="_blank" rel="noopener noreferrer">
+            <span class="proj-badge badge-done">Completed</span>
+            <p class="proj-card-title">PortBlocker &mdash; USB Security System</p>
+            <p class="proj-card-desc">Windows USB access control using registry-based device policies with automated integrity verification and real-time event monitoring. Admin GUI for allowlist management; E2E regression tests with stub/mock modules.</p>
+            <span class="proj-card-stack">Python &bull; Windows Registry API &bull; tkinter</span>
+            <span class="proj-card-cta">GitHub <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 9.5l7-7M9.5 2.5H3M9.5 2.5v6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </a>
+
+        </div>
+        </div><!-- /proj-scroll-outer -->
+      </div>
+    </section>
+
+    <!-- ── EXPERIENCE ── -->
+    <section id="experience">
+      <div class="section-inner fade-in">
+        <p class="section-label"><span class="sec-num">04 /</span> Experience</p>
+        <div class="exp-list">
+
+          <div class="exp-item">
+            <div class="exp-header">
+              <span class="exp-title">Web Development Intern</span>
+              <span class="exp-period">Jun &ndash; Aug 2025</span>
+            </div>
+            <div class="exp-company">Bestern Asset Management Company &mdash; Seoul</div>
+            <ul class="exp-bullets">
+              <li>Participated in real estate auction analysis, assessing asset valuations and identifying risk factors to support investment decision-making.</li>
+              <li>Designed and deployed a full-stack company website with user authentication, structured financial content pages, and admin-controlled content management system, improving usability for clients and administrators.</li>
+              <li>Migrated database from SQLite to PostgreSQL for production scalability; improved data reliability and query performance to support higher transaction volume.</li>
+            </ul>
+          </div>
+
+          <div class="exp-item">
+            <div class="exp-header">
+              <span class="exp-title">Computer Science (CSE 101) Tutor</span>
+              <span class="exp-period">Aug &ndash; Dec 2025</span>
+            </div>
+            <div class="exp-company">Stony Brook University &mdash; SUNY Korea Campus</div>
+            <ul class="exp-bullets">
+              <li>Delivered one-on-one Python instruction to 20+ students, applying structured decomposition techniques to break down complex analytical problems, mirroring quantitative problem-solving workflows used in data-driven environments.</li>
+              <li>Contributed to measurable improvement in student assignment completion rates by adapting instructional methods to individual learning needs.</li>
+            </ul>
+          </div>
+
+          <div class="exp-item">
+            <div class="exp-header">
+              <span class="exp-title">Coding Instructor</span>
+              <span class="exp-period">Jul &ndash; Dec 2025</span>
+            </div>
+            <div class="exp-company">CiC Academy &mdash; Seongnam</div>
+            <ul class="exp-bullets">
+              <li>Designed Python curriculum covering object-oriented programming, algorithmic thinking, and data structures for beginner-level students.</li>
+              <li>Mentored students through FIRST LEGO League project development, guiding both technical implementation and analytical presentation strategy.</li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ── CONTACT ── -->
+    <section id="contact">
+      <div class="section-inner fade-in">
+        <p class="section-label"><span class="sec-num">05 /</span> Contact</p>
+
+        <div class="contact-grid">
+          <a class="contact-card" href="mailto:siennacho06@gmail.com">
+            <div class="contact-icon">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="2" y="5" width="16" height="12" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M2 7l8 5 8-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </div>
+            <span class="contact-card-label">Email</span>
+            <span class="contact-card-value">siennacho06@gmail.com</span>
+            <span class="contact-card-cta">Send Email <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 9.5l7-7M9.5 2.5H3M9.5 2.5v6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </a>
+
+          <a class="contact-card" href="https://github.com/Siennacho" target="_blank" rel="noopener noreferrer">
+            <div class="contact-icon">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 2C5.58 2 2 5.69 2 10.22c0 3.63 2.29 6.71 5.47 7.8.4.07.55-.18.55-.39v-1.37c-2.23.5-2.7-1.1-2.7-1.1-.36-.94-.89-1.19-.89-1.19-.73-.51.05-.5.05-.5.8.06 1.23.85 1.23.85.71 1.25 1.87.89 2.33.68.07-.53.28-.89.51-1.09-1.78-.21-3.65-.91-3.65-4.06 0-.9.31-1.63.82-2.21-.08-.21-.36-1.04.08-2.18 0 0 .67-.22 2.2.84A7.5 7.5 0 0110 6.67c.68 0 1.36.09 2 .28 1.52-1.06 2.2-.84 2.2-.84.44 1.14.16 1.97.08 2.18.51.58.82 1.31.82 2.21 0 3.16-1.88 3.85-3.67 4.05.29.25.54.76.54 1.53v2.27c0 .22.14.47.55.39C15.72 16.93 18 13.85 18 10.22 18 5.69 14.42 2 10 2z" fill="currentColor"/></svg>
+            </div>
+            <span class="contact-card-label">GitHub</span>
+            <span class="contact-card-value">github.com/Siennacho</span>
+            <span class="contact-card-cta">View Profile <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 9.5l7-7M9.5 2.5H3M9.5 2.5v6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </a>
+
+        </div>
+
+        <p class="contact-note">
+          Currently seeking quantitative finance / financial AI-ML internship opportunities. Open to roles in
+          quantitative research, financial data analytics, and systematic investment strategy. Feel free to
+          reach out via email or connect through GitHub.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-divider"></div>
+      <div class="footer-grid">
+        <div class="footer-col-left">
+          <p class="footer-name">Seohyun Cho</p>
+          <p class="footer-copy">Stony Brook University &nbsp;&bull;&nbsp; Applied Mathematics &amp; Statistics &nbsp;&bull;&nbsp; Expected May 2028</p>
+        </div>
+        <div class="footer-col-center">
+          <nav class="footer-nav">
+            <a href="#about">About</a>
+            <a href="#objective">Career Objective</a>
+            <a href="#resume">Resume</a>
+            <a href="#project">Projects</a>
+            <a href="#experience">Experience</a>
+            <a href="#contact">Contact</a>
+          </nav>
+        </div>
+        <div class="footer-col-right footer-contact">
+          <a href="mailto:siennacho06@gmail.com">siennacho06@gmail.com</a>
+          <a href="https://github.com/Siennacho" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </div>
     </div>
+  </footer>
 
-    <!-- Footer -->
-    <footer class="site-footer">
-      <p>&copy; 2026 Seohyun Cho</p>
-    </footer>
+  <script>
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    window.scrollTo(0, 0);
 
-  </body>
+    // Progress bar — show after intro settles
+    const progressBar = document.getElementById('progress-bar');
+    setTimeout(() => { progressBar.style.opacity = '1'; }, 900);
+
+    function updateProgress() {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      progressBar.style.width = (docHeight > 0 ? (scrollTop / docHeight) * 100 : 0) + '%';
+    }
+
+    // Navbar shadow + progress
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 10);
+      updateProgress();
+    }, { passive: true });
+
+    // Active nav link via IntersectionObserver
+    const navLinks = document.querySelectorAll('.nav-links a');
+    const sectionObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            navLinks.forEach(a => a.classList.remove('active'));
+            const active = document.querySelector(`.nav-links a[href="#${entry.target.id}"]`);
+            if (active) active.classList.add('active');
+          }
+        });
+      },
+      { rootMargin: '-40% 0px -55% 0px', threshold: 0 }
+    );
+
+    document.querySelectorAll('section[id]').forEach(s => sectionObserver.observe(s));
+
+    // Hamburger
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('open');
+      mobileMenu.classList.toggle('open');
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('open');
+        mobileMenu.classList.remove('open');
+      });
+    });
+
+    // Fade-in on scroll with staggered children
+    const fadeObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            entry.target.querySelectorAll(':scope > *').forEach((child, i) => {
+              child.style.setProperty('--i', i);
+              child.classList.add('fade-child');
+              setTimeout(() => child.classList.add('visible'), 60 + i * 80);
+            });
+            fadeObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.07 }
+    );
+
+    document.querySelectorAll('.fade-in').forEach(el => fadeObserver.observe(el));
+
+    // Drag-to-scroll for project carousel
+    const scroll = document.getElementById('projScroll');
+    let isDown = false, startX, scrollLeft;
+
+    scroll.addEventListener('mousedown', e => {
+      isDown = true;
+      startX = e.pageX - scroll.offsetLeft;
+      scrollLeft = scroll.scrollLeft;
+    });
+
+    scroll.addEventListener('mouseleave', () => { isDown = false; });
+    scroll.addEventListener('mouseup',    () => { isDown = false; });
+
+    scroll.addEventListener('mousemove', e => {
+      if (!isDown) return;
+      e.preventDefault();
+      const x = e.pageX - scroll.offsetLeft;
+      scroll.scrollLeft = scrollLeft - (x - startX) * 1.2;
+    });
+  </script>
+
+</body>
 </html>
