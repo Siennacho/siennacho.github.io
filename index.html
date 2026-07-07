@@ -697,28 +697,94 @@
       opacity: 0.65;
     }
 
-    /* Project scroll pill hint */
-    @keyframes nudge {
-      0%, 100% { transform: translateX(0); }
-      50%       { transform: translateX(4px); }
+    /* Project section toolbar */
+    .proj-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+      margin-top: -12px;
     }
 
-    .proj-scroll-hint {
-      display: inline-flex;
-      align-items: center;
+    .proj-filters {
+      display: flex;
+      flex-wrap: wrap;
       gap: 8px;
+    }
+
+    .proj-filter {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text-2);
       font-size: 11.5px;
       font-weight: 600;
-      letter-spacing: 0.3px;
-      color: var(--accent);
-      background: var(--accent-dim);
-      padding: 6px 14px;
-      border-radius: 20px;
-      margin-bottom: 20px;
-      margin-top: -20px;
+      letter-spacing: 0.2px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.2s;
     }
 
-    .proj-scroll-hint svg { animation: nudge 1.4s ease-in-out infinite; }
+    .proj-filter:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .proj-filter.is-active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .proj-nav {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .proj-nav-btn {
+      width: 34px;
+      height: 34px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--text-2);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s, background 0.2s;
+    }
+
+    .proj-nav-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--surface);
+    }
+
+    .proj-nav-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .proj-scroll-progress {
+      width: 72px;
+      height: 3px;
+      background: var(--border);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .proj-scroll-progress-bar {
+      display: block;
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      border-radius: 2px;
+      transition: width 0.15s ease-out;
+    }
 
     /* Project scroll wrap with right-fade overlay */
     .proj-scroll-outer {
@@ -756,20 +822,77 @@
 
     .proj-card {
       flex-shrink: 0;
-      width: 286px;
+      width: 300px;
+      min-height: 430px;
       background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 22px;
+      border-radius: 12px;
+      padding: 0;
       scroll-snap-align: start;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 0;
       text-decoration: none;
       color: inherit;
       transition: transform 0.22s, box-shadow 0.22s, border-color 0.22s;
       position: relative;
       overflow: hidden;
+    }
+
+    .proj-card.is-filtered-out { display: none; }
+
+    .proj-card-body {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 18px 20px 20px;
+      flex: 1;
+    }
+
+    .proj-card-thumb {
+      position: relative;
+      width: 100%;
+      height: 148px;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+      background: #fff;
+    }
+
+    .proj-card-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      transition: transform 0.35s ease;
+    }
+
+    .proj-card:hover .proj-card-thumb img {
+      transform: scale(1.04);
+    }
+
+    .proj-card-thumb-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--accent-light) 0%, var(--bg) 100%);
+      color: var(--accent);
+    }
+
+    .proj-thumb-overlay {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: #fff;
+      background: rgba(24, 18, 10, 0.62);
+      padding: 4px 8px;
+      border-radius: 4px;
+      backdrop-filter: blur(4px);
     }
 
     .proj-card:hover {
@@ -778,8 +901,13 @@
       border-color: var(--accent);
     }
 
+    .proj-card:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
     .proj-card.is-featured {
-      width: 348px;
+      width: 340px;
       background: var(--surface);
       border-color: var(--accent);
     }
@@ -793,6 +921,27 @@
     }
 
     .proj-card.is-new { border-left: 3px solid var(--accent); }
+
+    .proj-card.is-static {
+      cursor: default;
+    }
+
+    .proj-card.is-static:hover {
+      transform: none;
+      box-shadow: none;
+      border-color: var(--border);
+    }
+
+    .proj-card.is-static .proj-card-thumb img {
+      transform: none;
+    }
+
+    .proj-card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
 
     .proj-badge {
       display: inline-flex;
@@ -809,7 +958,17 @@
     .badge-featured { background: var(--accent); color: #fff; }
     .badge-new      { background: var(--accent); color: #fff; }
     .badge-done     { background: #EDFAEE; color: #1E7A28; border: 1px solid #B8E8BB; }
+    .badge-research { background: #EEF3FF; color: #2B4C9A; border: 1px solid #C8D6F8; }
     .badge-progress { background: var(--accent-light); color: #965020; border: 1px solid #F0C090; }
+
+    .proj-card-action {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: var(--text-3);
+      white-space: nowrap;
+    }
 
     .proj-card-title {
       font-size: 14.5px;
@@ -861,15 +1020,28 @@
 
     .proj-card-desc {
       font-size: 13px;
-      line-height: 1.7;
+      line-height: 1.65;
       color: var(--text-2);
       flex: 1;
+      display: -webkit-box;
+      -webkit-line-clamp: 4;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
 
     .proj-card-stack {
-      font-size: 11.5px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .proj-stack-tag {
+      font-size: 10.5px;
       color: var(--accent);
-      font-weight: 500;
+      font-weight: 600;
+      background: var(--accent-dim);
+      padding: 3px 8px;
+      border-radius: 4px;
     }
 
     .proj-card-cta {
@@ -978,15 +1150,83 @@
     .proj-modal-gallery {
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 12px;
     }
 
-    .proj-modal-gallery img {
+    .proj-modal-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .proj-modal-tab {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text-2);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s, background 0.2s;
+    }
+
+    .proj-modal-tab.is-active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .proj-modal-viewer {
+      position: relative;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      overflow: hidden;
+    }
+
+    .proj-modal-viewer img {
       width: 100%;
       height: auto;
-      border: 1px solid var(--border);
-      border-radius: 8px;
+      display: block;
+      max-height: min(58vh, 520px);
+      object-fit: contain;
       background: #fff;
+    }
+
+    .proj-modal-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--text-2);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(24, 18, 10, 0.12);
+      transition: border-color 0.2s, color 0.2s;
+      z-index: 2;
+    }
+
+    .proj-modal-arrow:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .proj-modal-arrow.prev { left: 12px; }
+    .proj-modal-arrow.next { right: 12px; }
+
+    .proj-modal-counter {
+      text-align: center;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-3);
+      letter-spacing: 0.4px;
     }
 
     .proj-modal-note {
@@ -1200,6 +1440,30 @@
 
       .contact-grid { grid-template-columns: 1fr; }
 
+      .proj-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .proj-nav {
+        justify-content: flex-end;
+      }
+
+      .proj-card,
+      .proj-card.is-featured {
+        width: min(300px, 82vw);
+        min-height: 400px;
+      }
+
+      .proj-modal-dialog {
+        padding: 20px 16px 16px;
+      }
+
+      .proj-modal-arrow {
+        width: 32px;
+        height: 32px;
+      }
+
       .proj-scroll-wrap {
         margin: 0 -24px;
         padding-left: 24px;
@@ -1340,9 +1604,22 @@
     <section id="project">
       <div class="section-inner fade-in">
         <p class="section-label"><span class="sec-num">03 /</span> Projects</p>
-        <div class="proj-scroll-hint">
-          Scroll or drag to explore all projects
-          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div class="proj-toolbar">
+          <div class="proj-filters" role="tablist" aria-label="Filter projects">
+            <button type="button" class="proj-filter is-active" data-filter="all">All</button>
+            <button type="button" class="proj-filter" data-filter="quant">Quant Finance</button>
+            <button type="button" class="proj-filter" data-filter="research">Research</button>
+            <button type="button" class="proj-filter" data-filter="web">Web</button>
+          </div>
+          <div class="proj-nav">
+            <button type="button" class="proj-nav-btn" id="projScrollPrev" aria-label="Scroll projects left">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M9 2L4 7l5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <span class="proj-scroll-progress" aria-hidden="true"><span class="proj-scroll-progress-bar" id="projScrollBar"></span></span>
+            <button type="button" class="proj-nav-btn" id="projScrollNext" aria-label="Scroll projects right">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M5 2l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
         </div>
 
         <div class="proj-scroll-outer">
@@ -1351,67 +1628,138 @@
           <button
             type="button"
             class="proj-card is-featured proj-has-results"
+            data-category="quant"
             data-modal-title="Balancing Growth &amp; Stability: HRP-Based Barbell Portfolio"
             data-modal-images='["assets/projects/barbell/cumulative_returns.png","assets/projects/barbell/performance_summary.png","assets/projects/barbell/weight_over_time.png"]'
+            data-modal-labels='["Cumulative Returns","Performance Summary","Weight Over Time"]'
           >
-            <span class="proj-badge badge-featured">Featured</span>
-            <p class="proj-card-title">Balancing Growth &amp; Stability: HRP-Based Barbell Portfolio</p>
-            <p class="proj-card-sub">Systematic Portfolio Optimization &mdash; 2022&ndash;2025</p>
-            <div class="proj-mini-stats">
-              <div class="proj-mini-stat">
-                <span class="proj-mini-num">1.61</span>
-                <span class="proj-mini-lbl">Sharpe</span>
-              </div>
-              <div class="proj-mini-stat">
-                <span class="proj-mini-num">+374.8%</span>
-                <span class="proj-mini-lbl">Return</span>
-              </div>
-              <div class="proj-mini-stat">
-                <span class="proj-mini-num">-32.3%</span>
-                <span class="proj-mini-lbl">Drawdown</span>
-              </div>
+            <div class="proj-card-thumb">
+              <img src="assets/projects/barbell/cumulative_returns.png" alt="" loading="lazy" />
+              <span class="proj-thumb-overlay">3 charts</span>
             </div>
-            <p class="proj-card-desc">Systematic barbell combining AI/Tech growth stocks (NVDA, AVGO, PLTR, NOW, AMD) with Energy/Industrial defensives (CEG, PWR, VST, ETN, CAT) via Hierarchical Risk Parity. Walk-forward monthly rebalancing with 15% single-asset cap and 50% volatility trigger auto-shifting Tech &rarr; Energy in high-vol regimes.</p>
-            <span class="proj-card-stack">Python &bull; pandas &bull; numpy &bull; scipy</span>
-            <span class="proj-card-cta">View Results <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 9.5l7-7M9.5 2.5H3M9.5 2.5v6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <div class="proj-card-body">
+              <div class="proj-card-meta">
+                <span class="proj-badge badge-featured">Featured</span>
+                <span class="proj-card-action">View Results</span>
+              </div>
+              <p class="proj-card-title">Balancing Growth &amp; Stability: HRP-Based Barbell Portfolio</p>
+              <p class="proj-card-sub">Systematic Portfolio Optimization &mdash; 2022&ndash;2025</p>
+              <div class="proj-mini-stats">
+                <div class="proj-mini-stat">
+                  <span class="proj-mini-num">1.61</span>
+                  <span class="proj-mini-lbl">Sharpe</span>
+                </div>
+                <div class="proj-mini-stat">
+                  <span class="proj-mini-num">+374.8%</span>
+                  <span class="proj-mini-lbl">Return</span>
+                </div>
+                <div class="proj-mini-stat">
+                  <span class="proj-mini-num">-32.3%</span>
+                  <span class="proj-mini-lbl">Drawdown</span>
+                </div>
+              </div>
+              <p class="proj-card-desc">Systematic barbell combining AI/Tech growth stocks with Energy/Industrial defensives via Hierarchical Risk Parity. Walk-forward monthly rebalancing with volatility-triggered regime shifts.</p>
+              <div class="proj-card-stack">
+                <span class="proj-stack-tag">Python</span>
+                <span class="proj-stack-tag">pandas</span>
+                <span class="proj-stack-tag">HRP</span>
+              </div>
+              <span class="proj-card-cta">Open backtest gallery <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 9.5l7-7M9.5 2.5H3M9.5 2.5v6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </div>
           </button>
 
           <button
             type="button"
             class="proj-card is-new proj-has-results"
+            data-category="quant"
             data-modal-title="Korean Equity Quant Trading System"
             data-modal-images='["assets/projects/quant/01_cumulative_returns.png","assets/projects/quant/02_portfolio_composition.png","assets/projects/quant/04_monthly_heatmap.png"]'
+            data-modal-labels='["Cumulative Returns","Portfolio Composition","Monthly Heatmap"]'
           >
-            <span class="proj-badge badge-new">New</span>
-            <p class="proj-card-title">Korean Equity Quant Trading System</p>
-            <p class="proj-card-desc">Full-pipeline quant system for KOSPI/KOSDAQ covering data ingestion &rarr; feature engineering &rarr; signal generation &rarr; backtesting &rarr; paper trading (KIS mock API), with regime-aware risk controls across BULL / BEAR / SIDEWAYS / HIGH_VOL states. 4-factor scoring model, ATR trailing stops, walk-forward out-of-sample validation.</p>
-            <span class="proj-card-stack">Python &bull; pandas &bull; KIS API</span>
-            <span class="proj-card-cta">View Results <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 9.5l7-7M9.5 2.5H3M9.5 2.5v6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <div class="proj-card-thumb">
+              <img src="assets/projects/quant/01_cumulative_returns.png" alt="" loading="lazy" />
+              <span class="proj-thumb-overlay">3 charts</span>
+            </div>
+            <div class="proj-card-body">
+              <div class="proj-card-meta">
+                <span class="proj-badge badge-new">New</span>
+                <span class="proj-card-action">View Results</span>
+              </div>
+              <p class="proj-card-title">Korean Equity Quant Trading System</p>
+              <p class="proj-card-desc">Full-pipeline KOSPI/KOSDAQ system from data ingestion to paper trading with regime-aware risk controls, 4-factor scoring, and walk-forward validation.</p>
+              <div class="proj-card-stack">
+                <span class="proj-stack-tag">Python</span>
+                <span class="proj-stack-tag">pandas</span>
+                <span class="proj-stack-tag">KIS API</span>
+              </div>
+              <span class="proj-card-cta">Open backtest gallery <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 9.5l7-7M9.5 2.5H3M9.5 2.5v6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </div>
           </button>
 
-          <a class="proj-card is-new" href="https://community.wolfram.com/groups/-/m/t/3726625" target="_blank" rel="noopener noreferrer">
-            <span class="proj-badge badge-new">New</span>
-            <p class="proj-card-title">Computational Finance Research</p>
-            <p class="proj-card-sub">Wolfram Computational Research &mdash; 2026</p>
-            <p class="proj-card-desc">Logistic regression and random forest classifiers using engineered momentum (1/3/6-month returns) and volatility features to predict monthly stock direction for AAPL, MSFT, NVDA, and AMZN (2015&ndash;2024). Out-of-sample benchmarking vs naive baselines; findings consistent with the Efficient Market Hypothesis.</p>
-            <span class="proj-card-stack">Wolfram Language &bull; Machine Learning</span>
-            <span class="proj-card-cta">Wolfram Community <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 9.5l7-7M9.5 2.5H3M9.5 2.5v6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <a class="proj-card is-new" href="https://community.wolfram.com/groups/-/m/t/3726625" target="_blank" rel="noopener noreferrer" data-category="research">
+            <div class="proj-card-thumb">
+              <div class="proj-card-thumb-placeholder" aria-hidden="true">
+                <svg width="34" height="34" viewBox="0 0 24 24" fill="none"><path d="M4 5h16v14H4z" stroke="currentColor" stroke-width="1.5"/><path d="M8 9h8M8 13h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              </div>
+            </div>
+            <div class="proj-card-body">
+              <div class="proj-card-meta">
+                <span class="proj-badge badge-research">Research</span>
+                <span class="proj-card-action">External</span>
+              </div>
+              <p class="proj-card-title">Computational Finance Research</p>
+              <p class="proj-card-sub">Wolfram Computational Research &mdash; 2026</p>
+              <p class="proj-card-desc">Momentum and volatility features for monthly stock-direction prediction across AAPL, MSFT, NVDA, and AMZN with out-of-sample benchmarking against naive baselines.</p>
+              <div class="proj-card-stack">
+                <span class="proj-stack-tag">Wolfram</span>
+                <span class="proj-stack-tag">ML</span>
+              </div>
+              <span class="proj-card-cta">Wolfram Community <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 9.5l7-7M9.5 2.5H3M9.5 2.5v6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </div>
           </a>
 
-          <a class="proj-card is-new" href="#project">
-            <span class="proj-badge badge-new">New</span>
-            <p class="proj-card-title">District-level Youth Diabetes Vulnerability Index</p>
-            <p class="proj-card-sub">Statistics Data Utilization Competition &mdash; 2026</p>
-            <p class="proj-card-desc">Developed a district-level Youth Diabetes Vulnerability Index across 250+ Korean regions using public health, economic, and demographic datasets. Spatial data integration with GeoPandas and GIS shapefiles; Moran&rsquo;s I autocorrelation analysis to identify regional clustering patterns.</p>
-            <span class="proj-card-stack">Python &bull; GeoPandas &bull; GIS</span>
-          </a>
+          <article class="proj-card is-new is-static" data-category="research">
+            <div class="proj-card-thumb">
+              <div class="proj-card-thumb-placeholder" aria-hidden="true">
+                <svg width="34" height="34" viewBox="0 0 24 24" fill="none"><path d="M4 18l4-6 4 3 5-8 3 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="8" cy="12" r="1.5" fill="currentColor"/></svg>
+              </div>
+            </div>
+            <div class="proj-card-body">
+              <div class="proj-card-meta">
+                <span class="proj-badge badge-research">Research</span>
+                <span class="proj-card-action">In Progress</span>
+              </div>
+              <p class="proj-card-title">District-level Youth Diabetes Vulnerability Index</p>
+              <p class="proj-card-sub">Statistics Data Utilization Competition &mdash; 2026</p>
+              <p class="proj-card-desc">District-level vulnerability index across 250+ Korean regions with GeoPandas spatial integration and Moran&rsquo;s I clustering analysis.</p>
+              <div class="proj-card-stack">
+                <span class="proj-stack-tag">Python</span>
+                <span class="proj-stack-tag">GeoPandas</span>
+                <span class="proj-stack-tag">GIS</span>
+              </div>
+            </div>
+          </article>
 
-          <a class="proj-card" href="https://bestern.co.kr" target="_blank" rel="noopener noreferrer">
-            <span class="proj-badge badge-done">Deployed</span>
-            <p class="proj-card-title">Asset Management Web Platform</p>
-            <p class="proj-card-desc">Full-stack financial platform with multi-category bulletin boards, admin-controlled content posting, and file upload capabilities for Bestern Asset Management.</p>
-            <span class="proj-card-stack">Flask &bull; PostgreSQL &bull; Tailwind CSS</span>
-            <span class="proj-card-cta">bestern.co.kr <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 9.5l7-7M9.5 2.5H3M9.5 2.5v6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <a class="proj-card" href="https://bestern.co.kr" target="_blank" rel="noopener noreferrer" data-category="web">
+            <div class="proj-card-thumb">
+              <div class="proj-card-thumb-placeholder" aria-hidden="true">
+                <svg width="34" height="34" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.5"/><path d="M4 12h16M12 4a12 12 0 010 16M12 4a12 12 0 000 16" stroke="currentColor" stroke-width="1.5"/></svg>
+              </div>
+            </div>
+            <div class="proj-card-body">
+              <div class="proj-card-meta">
+                <span class="proj-badge badge-done">Deployed</span>
+                <span class="proj-card-action">Live Site</span>
+              </div>
+              <p class="proj-card-title">Asset Management Web Platform</p>
+              <p class="proj-card-desc">Full-stack financial platform with multi-category bulletin boards, admin-controlled content posting, and file upload capabilities.</p>
+              <div class="proj-card-stack">
+                <span class="proj-stack-tag">Flask</span>
+                <span class="proj-stack-tag">PostgreSQL</span>
+                <span class="proj-stack-tag">Tailwind</span>
+              </div>
+              <span class="proj-card-cta">bestern.co.kr <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 9.5l7-7M9.5 2.5H3M9.5 2.5v6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </div>
           </a>
 
         </div>
@@ -1509,7 +1857,19 @@
         <h3 class="proj-modal-title" id="projModalTitle"></h3>
         <button type="button" class="proj-modal-close" data-modal-close aria-label="Close">&times;</button>
       </div>
-      <div class="proj-modal-gallery" id="projModalGallery"></div>
+      <div class="proj-modal-gallery" id="projModalGallery">
+        <div class="proj-modal-tabs" id="projModalTabs"></div>
+        <div class="proj-modal-viewer">
+          <button type="button" class="proj-modal-arrow prev" id="projModalPrev" aria-label="Previous chart">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M9 2L4 7l5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <img id="projModalActiveImg" src="" alt="" />
+          <button type="button" class="proj-modal-arrow next" id="projModalNext" aria-label="Next chart">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M5 2l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+        <p class="proj-modal-counter" id="projModalCounter"></p>
+      </div>
       <p class="proj-modal-note">Source code is maintained in a private repository. Results shown are from backtest and paper-trading runs.</p>
     </div>
   </div>
@@ -1616,7 +1976,28 @@
 
     // Drag-to-scroll for project carousel
     const scroll = document.getElementById('projScroll');
+    const projScrollPrev = document.getElementById('projScrollPrev');
+    const projScrollNext = document.getElementById('projScrollNext');
+    const projScrollBar = document.getElementById('projScrollBar');
     let isDown = false, startX, scrollLeft, dragMoved = false;
+
+    function visibleProjCards() {
+      return Array.from(scroll.querySelectorAll('.proj-card:not(.is-filtered-out)'));
+    }
+
+    function updateProjScrollUI() {
+      const maxScroll = scroll.scrollWidth - scroll.clientWidth;
+      const progress = maxScroll > 0 ? (scroll.scrollLeft / maxScroll) * 100 : 100;
+      projScrollBar.style.width = `${progress}%`;
+      projScrollPrev.disabled = scroll.scrollLeft <= 4;
+      projScrollNext.disabled = scroll.scrollLeft >= maxScroll - 4;
+    }
+
+    function scrollProjBy(direction) {
+      const card = visibleProjCards()[0];
+      const amount = card ? card.offsetWidth + 14 : 320;
+      scroll.scrollBy({ left: direction * amount, behavior: 'smooth' });
+    }
 
     scroll.addEventListener('mousedown', e => {
       isDown = true;
@@ -1636,16 +2017,66 @@
       scroll.scrollLeft = scrollLeft - (x - startX) * 1.2;
     });
 
+    scroll.addEventListener('scroll', updateProjScrollUI, { passive: true });
+    window.addEventListener('resize', updateProjScrollUI);
+    projScrollPrev.addEventListener('click', () => scrollProjBy(-1));
+    projScrollNext.addEventListener('click', () => scrollProjBy(1));
+    updateProjScrollUI();
+
+    document.querySelectorAll('.proj-filter').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-filter');
+        document.querySelectorAll('.proj-filter').forEach(b => {
+          b.classList.toggle('is-active', b === btn);
+        });
+        scroll.querySelectorAll('.proj-card').forEach(card => {
+          const category = card.getAttribute('data-category');
+          const show = filter === 'all' || category === filter;
+          card.classList.toggle('is-filtered-out', !show);
+        });
+        scroll.scrollTo({ left: 0, behavior: 'smooth' });
+        setTimeout(updateProjScrollUI, 280);
+      });
+    });
+
     // Project results modal (private-repo friendly)
     const projModal = document.getElementById('projModal');
     const projModalTitle = document.getElementById('projModalTitle');
-    const projModalGallery = document.getElementById('projModalGallery');
+    const projModalTabs = document.getElementById('projModalTabs');
+    const projModalActiveImg = document.getElementById('projModalActiveImg');
+    const projModalCounter = document.getElementById('projModalCounter');
+    const projModalPrev = document.getElementById('projModalPrev');
+    const projModalNext = document.getElementById('projModalNext');
+    let modalImages = [];
+    let modalLabels = [];
+    let modalIndex = 0;
 
-    function openProjModal(title, images) {
+    function renderProjModalSlide() {
+      projModalActiveImg.src = modalImages[modalIndex];
+      projModalActiveImg.alt = `${projModalTitle.textContent} — ${modalLabels[modalIndex] || `chart ${modalIndex + 1}`}`;
+      projModalCounter.textContent = `${modalIndex + 1} / ${modalImages.length} · ${modalLabels[modalIndex] || `Chart ${modalIndex + 1}`}`;
+      projModalTabs.querySelectorAll('.proj-modal-tab').forEach((tab, i) => {
+        tab.classList.toggle('is-active', i === modalIndex);
+      });
+      projModalPrev.style.display = modalImages.length > 1 ? 'inline-flex' : 'none';
+      projModalNext.style.display = modalImages.length > 1 ? 'inline-flex' : 'none';
+    }
+
+    function openProjModal(title, images, labels) {
+      modalImages = images;
+      modalLabels = labels.length ? labels : images.map((_, i) => `Chart ${i + 1}`);
+      modalIndex = 0;
       projModalTitle.textContent = title;
-      projModalGallery.innerHTML = images.map((src, i) =>
-        `<img src="${src}" alt="${title} — chart ${i + 1}" loading="lazy" />`
+      projModalTabs.innerHTML = modalLabels.map((label, i) =>
+        `<button type="button" class="proj-modal-tab${i === 0 ? ' is-active' : ''}" data-index="${i}">${label}</button>`
       ).join('');
+      projModalTabs.querySelectorAll('.proj-modal-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          modalIndex = Number(tab.getAttribute('data-index'));
+          renderProjModalSlide();
+        });
+      });
+      renderProjModalSlide();
       projModal.classList.add('is-open');
       projModal.setAttribute('aria-hidden', 'false');
       document.body.style.overflow = 'hidden';
@@ -1655,7 +2086,16 @@
       projModal.classList.remove('is-open');
       projModal.setAttribute('aria-hidden', 'true');
       document.body.style.overflow = '';
-      projModalGallery.innerHTML = '';
+      projModalActiveImg.src = '';
+      projModalTabs.innerHTML = '';
+      modalImages = [];
+      modalLabels = [];
+    }
+
+    function stepProjModal(delta) {
+      if (!modalImages.length) return;
+      modalIndex = (modalIndex + delta + modalImages.length) % modalImages.length;
+      renderProjModalSlide();
     }
 
     document.querySelectorAll('.proj-has-results').forEach(card => {
@@ -1663,16 +2103,23 @@
         if (dragMoved) return;
         const title = card.getAttribute('data-modal-title');
         const images = JSON.parse(card.getAttribute('data-modal-images'));
-        openProjModal(title, images);
+        const labels = JSON.parse(card.getAttribute('data-modal-labels') || '[]');
+        openProjModal(title, images, labels);
       });
     });
+
+    projModalPrev.addEventListener('click', () => stepProjModal(-1));
+    projModalNext.addEventListener('click', () => stepProjModal(1));
 
     projModal.querySelectorAll('[data-modal-close]').forEach(el => {
       el.addEventListener('click', closeProjModal);
     });
 
     document.addEventListener('keydown', e => {
-      if (e.key === 'Escape' && projModal.classList.contains('is-open')) closeProjModal();
+      if (!projModal.classList.contains('is-open')) return;
+      if (e.key === 'Escape') closeProjModal();
+      if (e.key === 'ArrowLeft') stepProjModal(-1);
+      if (e.key === 'ArrowRight') stepProjModal(1);
     });
   </script>
 
