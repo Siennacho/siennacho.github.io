@@ -1066,8 +1066,8 @@
     .proj-modal-dialog {
       position: relative;
       z-index: 1;
-      width: min(920px, 100%);
-      max-height: min(90vh, 900px);
+      width: min(960px, 100%);
+      max-height: min(92vh, 960px);
       overflow-y: auto;
       background: var(--surface);
       border: 1px solid var(--border);
@@ -1204,6 +1204,201 @@
       font-size: 12px;
       color: var(--text-3);
       line-height: 1.6;
+    }
+
+    /* ── PROJECT CASE STUDY (modal detail) ── */
+    .proj-modal-detail {
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    .proj-case-summary {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 28px;
+    }
+
+    .proj-case-summary-item {
+      min-width: 0;
+    }
+
+    .proj-case-summary-label {
+      display: block;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      color: var(--text-3);
+      margin-bottom: 4px;
+    }
+
+    .proj-case-summary-value {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.4;
+    }
+
+    .proj-case-section {
+      margin-bottom: 26px;
+    }
+
+    .proj-case-section:last-child {
+      margin-bottom: 0;
+    }
+
+    .proj-case-heading {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .proj-case-text {
+      font-size: 13.5px;
+      line-height: 1.7;
+      color: var(--text-2);
+    }
+
+    .proj-case-text + .proj-case-text {
+      margin-top: 10px;
+    }
+
+    .proj-case-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    .proj-case-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+
+    .proj-case-table th,
+    .proj-case-table td {
+      padding: 10px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .proj-case-table th {
+      background: var(--bg);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      color: var(--text-3);
+    }
+
+    .proj-case-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .proj-case-table td {
+      color: var(--text-2);
+    }
+
+    .proj-pipeline {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+      max-width: 340px;
+      margin: 4px 0 2px;
+    }
+
+    .proj-pipeline-step {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 14px;
+      text-align: center;
+    }
+
+    .proj-pipeline-arrow {
+      text-align: center;
+      font-size: 14px;
+      color: var(--accent);
+      line-height: 1;
+      padding: 4px 0;
+    }
+
+    .proj-case-metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+      gap: 10px;
+    }
+
+    .proj-case-metric {
+      text-align: center;
+      padding: 14px 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    .proj-case-metric-num {
+      display: block;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: -0.3px;
+      line-height: 1.1;
+    }
+
+    .proj-case-metric-lbl {
+      display: block;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--text-3);
+      margin-top: 5px;
+    }
+
+    .proj-case-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .proj-case-list li {
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--text-2);
+      padding-left: 16px;
+      position: relative;
+      margin-bottom: 8px;
+    }
+
+    .proj-case-list li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.62em;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .proj-case-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
     }
 
     @media (max-width: 1024px) {
@@ -1441,6 +1636,14 @@
         height: 32px;
       }
 
+      .proj-case-summary {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .proj-case-metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
       .exp-item { padding-left: 20px; padding-right: 8px; }
 
       .footer-grid {
@@ -1590,6 +1793,7 @@
             tabindex="0"
             data-category="quant"
             data-modal-title="Balancing Growth &amp; Stability: HRP-Based Barbell Portfolio"
+            data-modal-detail="proj-detail-barbell"
             data-modal-images='["assets/projects/barbell/cumulative_returns.png","assets/projects/barbell/performance_summary.png","assets/projects/barbell/weight_over_time.png"]'
             data-modal-labels='["Cumulative Returns","Performance Summary","Weight Over Time"]'
           >
@@ -1606,27 +1810,28 @@
               <p class="proj-card-sub">Systematic Portfolio Optimization &mdash; 2026</p>
               <div class="proj-mini-stats">
                 <div class="proj-mini-stat">
-                  <span class="proj-mini-num">1.61</span>
+                  <span class="proj-mini-num">1.12</span>
                   <span class="proj-mini-lbl">Sharpe</span>
                 </div>
                 <div class="proj-mini-stat">
-                  <span class="proj-mini-num">+374.8%</span>
+                  <span class="proj-mini-num">+90.3%</span>
                   <span class="proj-mini-lbl">Return</span>
                 </div>
                 <div class="proj-mini-stat">
-                  <span class="proj-mini-num">-32.3%</span>
+                  <span class="proj-mini-num">-32.6%</span>
                   <span class="proj-mini-lbl">Drawdown</span>
                 </div>
               </div>
               <div class="proj-card-desc-scroll">
-                <p class="proj-card-desc">Systematic barbell combining AI/Tech growth stocks with Energy/Industrial defensives via Hierarchical Risk Parity. Walk-forward monthly rebalancing with volatility-triggered regime shifts.</p>
+                <p class="proj-card-desc">Long-only US barbell: 5 AI/Tech + 5 Energy/Industrial names. Sleeve-level HRP (50/50) with monthly rebalancing and daily volatility overlay when 21-day Tech vol exceeds 25%. Backtested Apr 2024&ndash;Dec 2025 via yfinance.</p>
               </div>
               <div class="proj-card-stack">
                 <span class="proj-stack-tag">Python</span>
                 <span class="proj-stack-tag">pandas</span>
+                <span class="proj-stack-tag">PyPortfolioOpt</span>
                 <span class="proj-stack-tag">HRP</span>
               </div>
-              <span class="proj-card-cta">Open backtest gallery <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 9.5l7-7M9.5 2.5H3M9.5 2.5v6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="proj-card-cta">View case study <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 9.5l7-7M9.5 2.5H3M9.5 2.5v6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
             </div>
           </div>
 
@@ -1636,6 +1841,7 @@
             tabindex="0"
             data-category="quant"
             data-modal-title="Korean Equity Quant Trading System"
+            data-modal-detail="proj-detail-korean-equity"
             data-modal-images='["assets/projects/quant/01_cumulative_returns.png","assets/projects/quant/02_portfolio_composition.png","assets/projects/quant/04_monthly_heatmap.png"]'
             data-modal-labels='["Cumulative Returns","Portfolio Composition","Monthly Heatmap"]'
           >
@@ -1648,15 +1854,31 @@
                 <span class="proj-card-action">View Results</span>
               </div>
               <p class="proj-card-title">Korean Equity Quant Trading System</p>
+              <p class="proj-card-sub">KOSPI200 Systematic Trading &mdash; 2026</p>
+              <div class="proj-mini-stats">
+                <div class="proj-mini-stat">
+                  <span class="proj-mini-num">+9.4%</span>
+                  <span class="proj-mini-lbl">vs KOSPI</span>
+                </div>
+                <div class="proj-mini-stat">
+                  <span class="proj-mini-num">-12.1%</span>
+                  <span class="proj-mini-lbl">Drawdown</span>
+                </div>
+                <div class="proj-mini-stat">
+                  <span class="proj-mini-num">24.8%</span>
+                  <span class="proj-mini-lbl">Win Rate</span>
+                </div>
+              </div>
               <div class="proj-card-desc-scroll">
-                <p class="proj-card-desc">Full-pipeline KOSPI/KOSDAQ system from data ingestion to paper trading with regime-aware risk controls, 4-factor scoring, and walk-forward validation.</p>
+                <p class="proj-card-desc">PyKRX-based KOSPI200 pipeline with rule-based 4-score ranking (trend/stability/momentum/volume), day-by-day backtest, optional v2 regime-aware ATR risk module, rolling walk-forward OOS evaluation, and KIS mock API paper trading.</p>
               </div>
               <div class="proj-card-stack">
                 <span class="proj-stack-tag">Python</span>
                 <span class="proj-stack-tag">pandas</span>
+                <span class="proj-stack-tag">PyKRX</span>
                 <span class="proj-stack-tag">KIS API</span>
               </div>
-              <span class="proj-card-cta">Open backtest gallery <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 9.5l7-7M9.5 2.5H3M9.5 2.5v6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="proj-card-cta">View case study <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 9.5l7-7M9.5 2.5H3M9.5 2.5v6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
             </div>
           </div>
 
@@ -1841,6 +2063,263 @@
 
   </main>
 
+  <!-- Project case study templates (injected into modal) -->
+  <template id="proj-detail-barbell">
+    <div class="proj-case-summary">
+      <div class="proj-case-summary-item">
+        <span class="proj-case-summary-label">Objective</span>
+        <span class="proj-case-summary-value">HRP barbell with vol overlay</span>
+      </div>
+      <div class="proj-case-summary-item">
+        <span class="proj-case-summary-label">Duration</span>
+        <span class="proj-case-summary-value">Apr 2024 &ndash; Dec 2025</span>
+      </div>
+      <div class="proj-case-summary-item">
+        <span class="proj-case-summary-label">Technologies</span>
+        <span class="proj-case-summary-value">yfinance, PyPortfolioOpt, pandas</span>
+      </div>
+      <div class="proj-case-summary-item">
+        <span class="proj-case-summary-label">Languages</span>
+        <span class="proj-case-summary-value">Python</span>
+      </div>
+      <div class="proj-case-summary-item">
+        <span class="proj-case-summary-label">Status</span>
+        <span class="proj-case-summary-value">Backtest complete</span>
+      </div>
+    </div>
+
+    <div class="proj-case-section">
+      <h4 class="proj-case-heading">Objective</h4>
+      <p class="proj-case-text">Construct a long-only US equity barbell that pairs AI/Tech growth exposure with Energy/Industrial defensives, using hierarchical risk parity within each sleeve to reduce concentration in correlated growth names. The strategy applies a volatility overlay to tilt toward defensives during elevated Tech volatility, evaluated against an equal-weight benchmark.</p>
+    </div>
+
+    <div class="proj-case-section">
+      <h4 class="proj-case-heading">Dataset</h4>
+      <div class="proj-case-table-wrap">
+        <table class="proj-case-table">
+          <thead>
+            <tr><th>Field</th><th>Detail</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Assets</td><td>10 US equities &mdash; NVDA, AVGO, PLTR, NOW, AMD (Tech) + CEG, GEV, VST, ETN, CAT (Energy)</td></tr>
+            <tr><td>Date range</td><td>Apr 10, 2024 &ndash; Dec 31, 2025</td></tr>
+            <tr><td>Frequency</td><td>Daily adjusted close; monthly HRP rebalance + daily vol overlay</td></tr>
+            <tr><td>Data source</td><td>Yahoo Finance (yfinance)</td></tr>
+            <tr><td>Observations</td><td>~430 trading days &times; 10 assets</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="proj-case-section">
+      <h4 class="proj-case-heading">Methodology</h4>
+      <div class="proj-pipeline">
+        <div class="proj-pipeline-step">Data Collection (yfinance)</div>
+        <div class="proj-pipeline-arrow">&darr;</div>
+        <div class="proj-pipeline-step">Daily Return Calculation</div>
+        <div class="proj-pipeline-arrow">&darr;</div>
+        <div class="proj-pipeline-step">Monthly Sleeve HRP (Tech 50% / Energy 50%)</div>
+        <div class="proj-pipeline-arrow">&darr;</div>
+        <div class="proj-pipeline-step">21-Day Volatility Signal</div>
+        <div class="proj-pipeline-arrow">&darr;</div>
+        <div class="proj-pipeline-step">Daily Defensive Tilt (5%p shift)</div>
+        <div class="proj-pipeline-arrow">&darr;</div>
+        <div class="proj-pipeline-step">Backtest vs Equal Weight</div>
+        <div class="proj-pipeline-arrow">&darr;</div>
+        <div class="proj-pipeline-step">Performance Evaluation</div>
+      </div>
+    </div>
+
+    <div class="proj-case-section">
+      <h4 class="proj-case-heading">Strategy</h4>
+      <p class="proj-case-text"><strong>Portfolio construction.</strong> Each month, HRP (PyPortfolioOpt HRPOpt) is run separately on Tech and Energy sleeves; results are combined at 50/50 notional and capped at 15% per name.</p>
+      <p class="proj-case-text"><strong>Volatility overlay.</strong> When the 21-day average annualized vol of Tech names exceeds 25%, 5% of portfolio weight shifts from Tech to Energy (distributed equally within each sleeve), then renormalized.</p>
+      <p class="proj-case-text"><strong>Constraints.</strong> Long-only, fully invested, max single-name weight 15%, no leverage.</p>
+    </div>
+
+    <div class="proj-case-section">
+      <h4 class="proj-case-heading">Risk Management</h4>
+      <ul class="proj-case-list">
+        <li><strong>Volatility control:</strong> Tech-average vol trigger at 25% annualized (21-day window).</li>
+        <li><strong>Position sizing:</strong> HRP inverse-variance clustering within each sleeve; 15% single-name cap.</li>
+        <li><strong>Exposure management:</strong> Defensive tilt only on trigger days (~96% of sample in final run).</li>
+        <li><strong>Drawdown:</strong> No explicit stop-loss; diversification + defensive overlay limit tail risk.</li>
+      </ul>
+    </div>
+
+    <div class="proj-case-section">
+      <h4 class="proj-case-heading">Results</h4>
+      <p class="proj-case-text">Metrics from <code>barbell_portfolio</code> repo run (output/results.json), Apr 2024&ndash;Dec 2025. Charts above match this backtest.</p>
+      <div class="proj-case-metrics">
+        <div class="proj-case-metric"><span class="proj-case-metric-num">1.12</span><span class="proj-case-metric-lbl">Sharpe Ratio</span></div>
+        <div class="proj-case-metric"><span class="proj-case-metric-num">+90.3%</span><span class="proj-case-metric-lbl">Total Return</span></div>
+        <div class="proj-case-metric"><span class="proj-case-metric-num">43.6%</span><span class="proj-case-metric-lbl">CAGR</span></div>
+        <div class="proj-case-metric"><span class="proj-case-metric-num">&minus;32.6%</span><span class="proj-case-metric-lbl">Max Drawdown</span></div>
+      </div>
+      <p class="proj-case-text" style="margin-top:12px;">Equal-weight benchmark: +140.2% total return, Sharpe 1.44, MDD &minus;34.4%. Strategy underperformed EW on both absolute and risk-adjusted return in this sample.</p>
+    </div>
+
+    <div class="proj-case-section">
+      <h4 class="proj-case-heading">Key Takeaways</h4>
+      <ul class="proj-case-list">
+        <li>Sleeve-level HRP separates growth and defensive risk budgets while keeping a single implementable weight vector.</li>
+        <li>Monthly HRP re-estimation on expanding windows avoids static in-sample weight bias.</li>
+        <li>Vol overlay is rule-based and auditable: 21-day Tech vol &gt; 25% triggers a fixed 5%p defensive shift.</li>
+        <li>Backtest metrics are computed directly from the daily return series used in the equity curve (no static-weight mismatch).</li>
+      </ul>
+    </div>
+
+    <div class="proj-case-section">
+      <h4 class="proj-case-heading">Tech Stack</h4>
+      <div class="proj-case-badges">
+        <span class="proj-stack-tag">Python</span>
+        <span class="proj-stack-tag">pandas</span>
+        <span class="proj-stack-tag">NumPy</span>
+        <span class="proj-stack-tag">PyPortfolioOpt</span>
+        <span class="proj-stack-tag">yfinance</span>
+        <span class="proj-stack-tag">matplotlib</span>
+      </div>
+    </div>
+
+    <div class="proj-case-section">
+      <h4 class="proj-case-heading">Future Improvements</h4>
+      <ul class="proj-case-list">
+        <li>Transaction cost modeling at monthly rebalance dates.</li>
+        <li>Out-of-sample comparison of sleeve HRP vs. max-Sharpe / min-variance barbell construction.</li>
+        <li>Extended universe and longer backtest window as listing history allows.</li>
+      </ul>
+    </div>
+  </template>
+
+  <template id="proj-detail-korean-equity">
+    <div class="proj-case-summary">
+      <div class="proj-case-summary-item">
+        <span class="proj-case-summary-label">Objective</span>
+        <span class="proj-case-summary-value">KOSPI200 momentum/trend system</span>
+      </div>
+      <div class="proj-case-summary-item">
+        <span class="proj-case-summary-label">Duration</span>
+        <span class="proj-case-summary-value">Jan 2022 &ndash; Dec 2024</span>
+      </div>
+      <div class="proj-case-summary-item">
+        <span class="proj-case-summary-label">Technologies</span>
+        <span class="proj-case-summary-value">PyKRX, pandas, KIS API</span>
+      </div>
+      <div class="proj-case-summary-item">
+        <span class="proj-case-summary-label">Languages</span>
+        <span class="proj-case-summary-value">Python</span>
+      </div>
+      <div class="proj-case-summary-item">
+        <span class="proj-case-summary-label">Status</span>
+        <span class="proj-case-summary-value">Backtest + paper module</span>
+      </div>
+    </div>
+
+    <div class="proj-case-section">
+      <h4 class="proj-case-heading">Objective</h4>
+      <p class="proj-case-text">Build an end-to-end Korean equity trading pipeline that screens uptrending KOSPI200 names via a rule-based scoring model, backtests with explicit transaction costs, validates with rolling walk-forward OOS windows, and connects to KIS mock API for paper execution.</p>
+    </div>
+
+    <div class="proj-case-section">
+      <h4 class="proj-case-heading">Dataset</h4>
+      <div class="proj-case-table-wrap">
+        <table class="proj-case-table">
+          <thead>
+            <tr><th>Field</th><th>Detail</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Assets</td><td>KOSPI200 universe; liquidity filter &ge; KRW 5B avg daily turnover</td></tr>
+            <tr><td>Date range</td><td>Jan 1, 2022 &ndash; Dec 31, 2024 (v1 backtest run)</td></tr>
+            <tr><td>Frequency</td><td>Daily OHLCV; day-by-day signal evaluation</td></tr>
+            <tr><td>Data source</td><td>PyKRX (FinanceDataReader fallback)</td></tr>
+            <tr><td>Observations</td><td>~730 trading days; 105 round-trip trades in v1 run</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="proj-case-section">
+      <h4 class="proj-case-heading">Methodology</h4>
+      <div class="proj-pipeline">
+        <div class="proj-pipeline-step">PyKRX Data Collection</div>
+        <div class="proj-pipeline-arrow">&darr;</div>
+        <div class="proj-pipeline-step">Feature Engineering (MA, RSI, MACD, ATR, ADX)</div>
+        <div class="proj-pipeline-arrow">&darr;</div>
+        <div class="proj-pipeline-step">4-Score Ranking &amp; Entry/Exit Rules</div>
+        <div class="proj-pipeline-arrow">&darr;</div>
+        <div class="proj-pipeline-step">Day-by-Day Backtest (v1 / v2)</div>
+        <div class="proj-pipeline-arrow">&darr;</div>
+        <div class="proj-pipeline-step">Rolling Walk-Forward OOS (v2 module)</div>
+        <div class="proj-pipeline-arrow">&darr;</div>
+        <div class="proj-pipeline-step">KIS Mock API Paper Trading</div>
+      </div>
+    </div>
+
+    <div class="proj-case-section">
+      <h4 class="proj-case-heading">Strategy (v1 backtest)</h4>
+      <p class="proj-case-text"><strong>Scoring model.</strong> Composite 0&ndash;100 score from four rule-based components: Trend (30%), Stability (25%), Momentum (25%), Volume (20%) using MA alignment, RSI, MACD, volatility, and volume features.</p>
+      <p class="proj-case-text"><strong>Entry logic.</strong> Score &ge; 60, KOSPI &gt; MA20, MA20 &gt; MA60, RSI &le; 75, volume ratio &ge; 1.2, annualized vol &le; 50%. Max 5 concurrent positions; max 2 per sector.</p>
+      <p class="proj-case-text"><strong>Exit logic.</strong> +10% take-profit, &minus;3% stop-loss, close &lt; MA20, or 60-day max hold. T+1 open fills with commission, tax, and slippage modeled.</p>
+      <p class="proj-case-text"><strong>v2 extension.</strong> Separate module adds regime detection (BULL/BEAR/SIDEWAYS/HIGH_VOL), ATR trailing stops, and ATR-based position sizing in backtest only.</p>
+    </div>
+
+    <div class="proj-case-section">
+      <h4 class="proj-case-heading">Risk Management</h4>
+      <ul class="proj-case-list">
+        <li><strong>Position sizing (v1):</strong> Equal cash split across open slots; max 20% per name.</li>
+        <li><strong>Stop-loss:</strong> &minus;3% from entry (v1); regime-dependent stops in v2.</li>
+        <li><strong>Sector cap:</strong> Maximum 2 names per sector (pykrx classification).</li>
+        <li><strong>Market filter:</strong> KOSPI trend and crash-threshold gates before new entries.</li>
+        <li><strong>Paper trading safety:</strong> Daily loss halt at &minus;3% via KIS mock API module.</li>
+      </ul>
+    </div>
+
+    <div class="proj-case-section">
+      <h4 class="proj-case-heading">Results</h4>
+      <p class="proj-case-text">v1 backtest on KOSPI200 real data (Jan 2022&ndash;Dec 2024), from <code>quant_1</code> repo <code>main.py --mode backtest</code>. Charts above match this run.</p>
+      <div class="proj-case-metrics">
+        <div class="proj-case-metric"><span class="proj-case-metric-num">&minus;10.3%</span><span class="proj-case-metric-lbl">Total Return</span></div>
+        <div class="proj-case-metric"><span class="proj-case-metric-num">&minus;3.6%</span><span class="proj-case-metric-lbl">CAGR</span></div>
+        <div class="proj-case-metric"><span class="proj-case-metric-num">&minus;1.05</span><span class="proj-case-metric-lbl">Sharpe Ratio</span></div>
+        <div class="proj-case-metric"><span class="proj-case-metric-num">&minus;12.1%</span><span class="proj-case-metric-lbl">Max Drawdown</span></div>
+        <div class="proj-case-metric"><span class="proj-case-metric-num">24.8%</span><span class="proj-case-metric-lbl">Win Rate</span></div>
+        <div class="proj-case-metric"><span class="proj-case-metric-num">+9.4%</span><span class="proj-case-metric-lbl">vs KOSPI</span></div>
+      </div>
+      <p class="proj-case-text" style="margin-top:12px;">KOSPI returned &minus;19.7% over the same period. Strategy lost money in absolute terms but outperformed the index by 9.4 percentage points.</p>
+    </div>
+
+    <div class="proj-case-section">
+      <h4 class="proj-case-heading">Key Takeaways</h4>
+      <ul class="proj-case-list">
+        <li>Modular pipeline: data &rarr; features &rarr; scoring &rarr; backtest &rarr; visualization &rarr; paper execution.</li>
+        <li>Rule-based 4-score model is fully inspectable; no black-box ML in production path.</li>
+        <li>Transaction costs (commission 0.015%, tax 0.2%, slippage 0.1%) are embedded in backtest fills.</li>
+        <li>v2 regime/ATR layer demonstrates iterative risk-control refinement on top of v1 logic.</li>
+      </ul>
+    </div>
+
+    <div class="proj-case-section">
+      <h4 class="proj-case-heading">Tech Stack</h4>
+      <div class="proj-case-badges">
+        <span class="proj-stack-tag">Python</span>
+        <span class="proj-stack-tag">pandas</span>
+        <span class="proj-stack-tag">NumPy</span>
+        <span class="proj-stack-tag">PyKRX</span>
+        <span class="proj-stack-tag">FinanceDataReader</span>
+        <span class="proj-stack-tag">KIS API</span>
+      </div>
+    </div>
+
+    <div class="proj-case-section">
+      <h4 class="proj-case-heading">Future Improvements</h4>
+      <ul class="proj-case-list">
+        <li>Port v2 regime-aware ATR sizing into the paper-trading execution path.</li>
+        <li>Improve sector-map coverage to reduce UNKNOWN-sector skips in live scans.</li>
+        <li>Extend walk-forward evaluation across multiple OOS windows on refreshed PyKRX data.</li>
+      </ul>
+    </div>
+  </template>
+
   <div id="projModal" class="proj-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="projModalTitle">
     <div class="proj-modal-backdrop" data-modal-close></div>
     <div class="proj-modal-dialog">
@@ -1861,6 +2340,7 @@
         </div>
         <p class="proj-modal-counter" id="projModalCounter"></p>
       </div>
+      <div id="projModalDetail" class="proj-modal-detail" hidden></div>
       <p class="proj-modal-note">Source code is maintained in a private repository. Results shown are from backtest and paper-trading runs.</p>
     </div>
   </div>
@@ -1990,6 +2470,7 @@
     const projModalCounter = document.getElementById('projModalCounter');
     const projModalPrev = document.getElementById('projModalPrev');
     const projModalNext = document.getElementById('projModalNext');
+    const projModalDetail = document.getElementById('projModalDetail');
     let modalImages = [];
     let modalLabels = [];
     let modalIndex = 0;
@@ -2005,7 +2486,7 @@
       projModalNext.style.display = modalImages.length > 1 ? 'inline-flex' : 'none';
     }
 
-    function openProjModal(title, images, labels) {
+    function openProjModal(title, images, labels, detailId) {
       modalImages = images;
       modalLabels = labels.length ? labels : images.map((_, i) => `Chart ${i + 1}`);
       modalIndex = 0;
@@ -2019,10 +2500,19 @@
           renderProjModalSlide();
         });
       });
+      if (detailId) {
+        const tpl = document.getElementById(detailId);
+        projModalDetail.innerHTML = tpl ? tpl.innerHTML : '';
+        projModalDetail.hidden = !tpl;
+      } else {
+        projModalDetail.innerHTML = '';
+        projModalDetail.hidden = true;
+      }
       renderProjModalSlide();
       projModal.classList.add('is-open');
       projModal.setAttribute('aria-hidden', 'false');
       document.body.style.overflow = 'hidden';
+      projModal.querySelector('.proj-modal-dialog').scrollTop = 0;
     }
 
     function closeProjModal() {
@@ -2031,6 +2521,8 @@
       document.body.style.overflow = '';
       projModalActiveImg.src = '';
       projModalTabs.innerHTML = '';
+      projModalDetail.innerHTML = '';
+      projModalDetail.hidden = true;
       modalImages = [];
       modalLabels = [];
     }
@@ -2046,7 +2538,8 @@
         const title = card.getAttribute('data-modal-title');
         const images = JSON.parse(card.getAttribute('data-modal-images'));
         const labels = JSON.parse(card.getAttribute('data-modal-labels') || '[]');
-        openProjModal(title, images, labels);
+        const detailId = card.getAttribute('data-modal-detail');
+        openProjModal(title, images, labels, detailId);
       }
 
       card.addEventListener('click', (e) => {
