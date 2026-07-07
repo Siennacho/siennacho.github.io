@@ -943,6 +943,10 @@
       gap: 8px;
     }
 
+    .proj-card-meta .proj-card-action:only-child {
+      margin-left: auto;
+    }
+
     .proj-badge {
       display: inline-flex;
       align-items: center;
@@ -1643,7 +1647,7 @@
                 <span class="proj-card-action">View Results</span>
               </div>
               <p class="proj-card-title">Balancing Growth &amp; Stability: HRP-Based Barbell Portfolio</p>
-              <p class="proj-card-sub">Systematic Portfolio Optimization &mdash; 2022&ndash;2025</p>
+              <p class="proj-card-sub">Systematic Portfolio Optimization &mdash; 2026</p>
               <div class="proj-mini-stats">
                 <div class="proj-mini-stat">
                   <span class="proj-mini-num">1.61</span>
@@ -1670,7 +1674,7 @@
 
           <button
             type="button"
-            class="proj-card is-new proj-has-results"
+            class="proj-card proj-has-results"
             data-category="quant"
             data-modal-title="Korean Equity Quant Trading System"
             data-modal-images='["assets/projects/quant/01_cumulative_returns.png","assets/projects/quant/02_portfolio_composition.png","assets/projects/quant/04_monthly_heatmap.png"]'
@@ -1682,7 +1686,6 @@
             </div>
             <div class="proj-card-body">
               <div class="proj-card-meta">
-                <span class="proj-badge badge-new">New</span>
                 <span class="proj-card-action">View Results</span>
               </div>
               <p class="proj-card-title">Korean Equity Quant Trading System</p>
@@ -1696,7 +1699,7 @@
             </div>
           </button>
 
-          <a class="proj-card is-new" href="https://community.wolfram.com/groups/-/m/t/3726625" target="_blank" rel="noopener noreferrer" data-category="research">
+          <a class="proj-card" href="https://community.wolfram.com/groups/-/m/t/3726625" target="_blank" rel="noopener noreferrer" data-category="research">
             <div class="proj-card-thumb">
               <div class="proj-card-thumb-placeholder" aria-hidden="true">
                 <svg width="34" height="34" viewBox="0 0 24 24" fill="none"><path d="M4 5h16v14H4z" stroke="currentColor" stroke-width="1.5"/><path d="M8 9h8M8 13h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
@@ -1718,27 +1721,48 @@
             </div>
           </a>
 
-          <article class="proj-card is-new is-static" data-category="research">
+          <button
+            type="button"
+            class="proj-card proj-has-results"
+            data-category="research"
+            data-modal-title="District-level Youth Diabetes Vulnerability Index"
+            data-modal-images='["assets/projects/diabetes/choropleth_diabetes_2023.png","assets/projects/diabetes/lisa_cluster_2023.png","assets/projects/diabetes/morans_scatter_2023.png"]'
+            data-modal-labels='["Diabetes Choropleth Map","LISA Cluster Map","Moran\u0027s I Scatterplot"]'
+          >
             <div class="proj-card-thumb">
-              <div class="proj-card-thumb-placeholder" aria-hidden="true">
-                <svg width="34" height="34" viewBox="0 0 24 24" fill="none"><path d="M4 18l4-6 4 3 5-8 3 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="8" cy="12" r="1.5" fill="currentColor"/></svg>
-              </div>
+              <img src="assets/projects/diabetes/choropleth_diabetes_2023.png" alt="" loading="lazy" />
+              <span class="proj-thumb-overlay">3 charts</span>
             </div>
             <div class="proj-card-body">
               <div class="proj-card-meta">
                 <span class="proj-badge badge-research">Research</span>
-                <span class="proj-card-action">In Progress</span>
+                <span class="proj-card-action">View Results</span>
               </div>
               <p class="proj-card-title">District-level Youth Diabetes Vulnerability Index</p>
               <p class="proj-card-sub">Statistics Data Utilization Competition &mdash; 2026</p>
-              <p class="proj-card-desc">District-level vulnerability index across 250+ Korean regions with GeoPandas spatial integration and Moran&rsquo;s I clustering analysis.</p>
+              <div class="proj-mini-stats">
+                <div class="proj-mini-stat">
+                  <span class="proj-mini-num">0.40</span>
+                  <span class="proj-mini-lbl">Moran&rsquo;s I</span>
+                </div>
+                <div class="proj-mini-stat">
+                  <span class="proj-mini-num">&lt;0.001</span>
+                  <span class="proj-mini-lbl">p-value</span>
+                </div>
+                <div class="proj-mini-stat">
+                  <span class="proj-mini-num">250+</span>
+                  <span class="proj-mini-lbl">Regions</span>
+                </div>
+              </div>
+              <p class="proj-card-desc">District-level vulnerability index across Korean regions with GeoPandas spatial integration, choropleth mapping, and Moran&rsquo;s I clustering analysis.</p>
               <div class="proj-card-stack">
                 <span class="proj-stack-tag">Python</span>
                 <span class="proj-stack-tag">GeoPandas</span>
                 <span class="proj-stack-tag">GIS</span>
               </div>
+              <span class="proj-card-cta">Open research gallery <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 9.5l7-7M9.5 2.5H3M9.5 2.5v6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
             </div>
-          </article>
+          </button>
 
           <a class="proj-card" href="https://bestern.co.kr" target="_blank" rel="noopener noreferrer" data-category="web">
             <div class="proj-card-thumb">
