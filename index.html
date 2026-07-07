@@ -969,10 +969,36 @@
       color: var(--text-2);
       flex: 1;
       min-height: 0;
-      display: -webkit-box;
-      -webkit-line-clamp: 3;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
+      overflow-y: auto;
+      overflow-x: hidden;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+      padding-right: 4px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(196, 120, 60, 0.55) transparent;
+    }
+
+    .proj-card-desc::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    .proj-card-desc::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .proj-card-desc::-webkit-scrollbar-thumb {
+      background: rgba(196, 120, 60, 0.45);
+      border-radius: 4px;
+    }
+
+    .proj-card-desc:hover::-webkit-scrollbar-thumb,
+    .proj-card-desc:focus-within::-webkit-scrollbar-thumb {
+      background: var(--accent);
+    }
+
+    .proj-card:hover .proj-card-desc,
+    .proj-card:focus-within .proj-card-desc {
+      cursor: default;
     }
 
     .proj-card-stack {
@@ -2022,6 +2048,11 @@
       modalIndex = (modalIndex + delta + modalImages.length) % modalImages.length;
       renderProjModalSlide();
     }
+
+    document.querySelectorAll('.proj-card-desc').forEach(desc => {
+      desc.addEventListener('mousedown', (e) => e.stopPropagation());
+      desc.addEventListener('wheel', (e) => e.stopPropagation(), { passive: true });
+    });
 
     document.querySelectorAll('.proj-has-results').forEach(card => {
       card.addEventListener('click', () => {
