@@ -887,6 +887,115 @@
 
     .proj-card:hover .proj-card-cta { gap: 8px; }
 
+    button.proj-card {
+      cursor: pointer;
+      font: inherit;
+      text-align: left;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+
+    /* ── PROJECT RESULTS MODAL ── */
+    .proj-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s, visibility 0.25s;
+    }
+
+    .proj-modal.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .proj-modal-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(24, 18, 10, 0.72);
+      backdrop-filter: blur(4px);
+    }
+
+    .proj-modal-dialog {
+      position: relative;
+      z-index: 1;
+      width: min(920px, 100%);
+      max-height: min(90vh, 900px);
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 28px 24px;
+      box-shadow: 0 24px 64px rgba(24, 18, 10, 0.22);
+      transform: translateY(16px) scale(0.98);
+      transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .proj-modal.is-open .proj-modal-dialog {
+      transform: translateY(0) scale(1);
+    }
+
+    .proj-modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .proj-modal-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.35;
+      padding-right: 8px;
+    }
+
+    .proj-modal-close {
+      flex-shrink: 0;
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--text-2);
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .proj-modal-close:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .proj-modal-gallery {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .proj-modal-gallery img {
+      width: 100%;
+      height: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    .proj-modal-note {
+      margin-top: 16px;
+      font-size: 12px;
+      color: var(--text-3);
+      line-height: 1.6;
+    }
+
     /* ── CONTACT ── */
     .contact-grid {
       display: grid;
@@ -1239,7 +1348,12 @@
         <div class="proj-scroll-outer">
         <div class="proj-scroll-wrap" id="projScroll">
 
-          <a class="proj-card is-featured" href="https://github.com/Siennacho/barbell_portfolio" target="_blank" rel="noopener noreferrer">
+          <button
+            type="button"
+            class="proj-card is-featured proj-has-results"
+            data-modal-title="Balancing Growth &amp; Stability: HRP-Based Barbell Portfolio"
+            data-modal-images='["assets/projects/barbell/cumulative_returns.png","assets/projects/barbell/performance_summary.png","assets/projects/barbell/weight_over_time.png"]'
+          >
             <span class="proj-badge badge-featured">Featured</span>
             <p class="proj-card-title">Balancing Growth &amp; Stability: HRP-Based Barbell Portfolio</p>
             <p class="proj-card-sub">Systematic Portfolio Optimization &mdash; 2022&ndash;2025</p>
@@ -1259,16 +1373,21 @@
             </div>
             <p class="proj-card-desc">Systematic barbell combining AI/Tech growth stocks (NVDA, AVGO, PLTR, NOW, AMD) with Energy/Industrial defensives (CEG, PWR, VST, ETN, CAT) via Hierarchical Risk Parity. Walk-forward monthly rebalancing with 15% single-asset cap and 50% volatility trigger auto-shifting Tech &rarr; Energy in high-vol regimes.</p>
             <span class="proj-card-stack">Python &bull; pandas &bull; numpy &bull; scipy</span>
-            <span class="proj-card-cta">View on GitHub <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 9.5l7-7M9.5 2.5H3M9.5 2.5v6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          </a>
+            <span class="proj-card-cta">View Results <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 9.5l7-7M9.5 2.5H3M9.5 2.5v6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
 
-          <a class="proj-card is-new" href="https://github.com/Siennacho/quant_1" target="_blank" rel="noopener noreferrer">
+          <button
+            type="button"
+            class="proj-card is-new proj-has-results"
+            data-modal-title="Korean Equity Quant Trading System"
+            data-modal-images='["assets/projects/quant/01_cumulative_returns.png","assets/projects/quant/02_portfolio_composition.png","assets/projects/quant/04_monthly_heatmap.png"]'
+          >
             <span class="proj-badge badge-new">New</span>
             <p class="proj-card-title">Korean Equity Quant Trading System</p>
             <p class="proj-card-desc">Full-pipeline quant system for KOSPI/KOSDAQ covering data ingestion &rarr; feature engineering &rarr; signal generation &rarr; backtesting &rarr; paper trading (KIS mock API), with regime-aware risk controls across BULL / BEAR / SIDEWAYS / HIGH_VOL states. 4-factor scoring model, ATR trailing stops, walk-forward out-of-sample validation.</p>
             <span class="proj-card-stack">Python &bull; pandas &bull; KIS API</span>
-            <span class="proj-card-cta">GitHub <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 9.5l7-7M9.5 2.5H3M9.5 2.5v6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          </a>
+            <span class="proj-card-cta">View Results <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 9.5l7-7M9.5 2.5H3M9.5 2.5v6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
 
           <a class="proj-card is-new" href="https://community.wolfram.com/groups/-/m/t/3726625" target="_blank" rel="noopener noreferrer">
             <span class="proj-badge badge-new">New</span>
@@ -1383,6 +1502,18 @@
 
   </main>
 
+  <div id="projModal" class="proj-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="projModalTitle">
+    <div class="proj-modal-backdrop" data-modal-close></div>
+    <div class="proj-modal-dialog">
+      <div class="proj-modal-header">
+        <h3 class="proj-modal-title" id="projModalTitle"></h3>
+        <button type="button" class="proj-modal-close" data-modal-close aria-label="Close">&times;</button>
+      </div>
+      <div class="proj-modal-gallery" id="projModalGallery"></div>
+      <p class="proj-modal-note">Source code is maintained in a private repository. Results shown are from backtest and paper-trading runs.</p>
+    </div>
+  </div>
+
   <footer>
     <div class="footer-inner">
       <div class="footer-divider"></div>
@@ -1485,10 +1616,11 @@
 
     // Drag-to-scroll for project carousel
     const scroll = document.getElementById('projScroll');
-    let isDown = false, startX, scrollLeft;
+    let isDown = false, startX, scrollLeft, dragMoved = false;
 
     scroll.addEventListener('mousedown', e => {
       isDown = true;
+      dragMoved = false;
       startX = e.pageX - scroll.offsetLeft;
       scrollLeft = scroll.scrollLeft;
     });
@@ -1500,7 +1632,47 @@
       if (!isDown) return;
       e.preventDefault();
       const x = e.pageX - scroll.offsetLeft;
+      if (Math.abs(x - startX) > 4) dragMoved = true;
       scroll.scrollLeft = scrollLeft - (x - startX) * 1.2;
+    });
+
+    // Project results modal (private-repo friendly)
+    const projModal = document.getElementById('projModal');
+    const projModalTitle = document.getElementById('projModalTitle');
+    const projModalGallery = document.getElementById('projModalGallery');
+
+    function openProjModal(title, images) {
+      projModalTitle.textContent = title;
+      projModalGallery.innerHTML = images.map((src, i) =>
+        `<img src="${src}" alt="${title} — chart ${i + 1}" loading="lazy" />`
+      ).join('');
+      projModal.classList.add('is-open');
+      projModal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeProjModal() {
+      projModal.classList.remove('is-open');
+      projModal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      projModalGallery.innerHTML = '';
+    }
+
+    document.querySelectorAll('.proj-has-results').forEach(card => {
+      card.addEventListener('click', () => {
+        if (dragMoved) return;
+        const title = card.getAttribute('data-modal-title');
+        const images = JSON.parse(card.getAttribute('data-modal-images'));
+        openProjModal(title, images);
+      });
+    });
+
+    projModal.querySelectorAll('[data-modal-close]').forEach(el => {
+      el.addEventListener('click', closeProjModal);
+    });
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && projModal.classList.contains('is-open')) closeProjModal();
     });
   </script>
 
