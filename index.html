@@ -748,7 +748,7 @@
 
     .proj-card {
       width: auto;
-      height: 492px;
+      height: auto;
       min-height: 492px;
       background: var(--bg);
       border: 1px solid var(--border);
@@ -867,6 +867,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
     .proj-card-meta .proj-card-action:only-child {
@@ -883,6 +884,8 @@
       padding: 3px 9px;
       border-radius: 4px;
       align-self: flex-start;
+      max-width: 100%;
+      overflow-wrap: anywhere;
     }
 
     .badge-featured { background: var(--accent); color: #fff; }
@@ -906,16 +909,19 @@
       color: var(--text);
       line-height: 1.35;
       display: -webkit-box;
-      -webkit-line-clamp: 2;
+      -webkit-line-clamp: 3;
+      line-clamp: 3;
       -webkit-box-orient: vertical;
       overflow: hidden;
+      overflow-wrap: anywhere;
     }
 
     .proj-card-sub {
       font-size: 12px;
       color: var(--accent);
       font-weight: 500;
-      line-height: 1.25;
+      line-height: 1.35;
+      overflow-wrap: anywhere;
     }
 
     .proj-mini-stats {
@@ -924,43 +930,49 @@
       border-radius: 8px;
       overflow: hidden;
       margin: 2px 0;
+      width: 100%;
     }
 
     .proj-mini-stat {
       flex: 1;
+      min-width: 0;
       text-align: center;
-      padding: 10px 4px 8px;
+      padding: 10px 6px 8px;
       border-right: 1px solid var(--border);
     }
 
     .proj-mini-stat:last-child { border-right: none; }
 
     .proj-mini-num {
-      font-size: 16px;
+      font-size: clamp(13px, 2.4vw, 16px);
       font-weight: 700;
       color: var(--accent);
-      line-height: 1;
+      line-height: 1.15;
       display: block;
       letter-spacing: -0.3px;
+      overflow-wrap: anywhere;
     }
 
     .proj-mini-lbl {
       font-size: 9px;
       text-transform: uppercase;
-      letter-spacing: 0.8px;
+      letter-spacing: 0.6px;
       color: var(--text-3);
       display: block;
-      margin-top: 3px;
+      margin-top: 4px;
+      line-height: 1.25;
+      overflow-wrap: anywhere;
     }
 
     .proj-card-desc-scroll {
-      flex: 0 1 auto;
-      max-height: 5.2em;
+      flex: 1 1 auto;
+      min-height: 4.5em;
+      max-height: 9em;
       overflow-y: auto;
       overflow-x: hidden;
       overscroll-behavior: contain;
       -webkit-overflow-scrolling: touch;
-      padding-right: 2px;
+      padding-right: 4px;
       margin-right: -2px;
       scrollbar-width: thin;
       scrollbar-color: rgba(196, 120, 60, 0.55) transparent;
@@ -990,6 +1002,7 @@
       line-height: 1.65;
       color: var(--text-2);
       margin: 0;
+      overflow-wrap: anywhere;
     }
 
     .proj-card-stack {
@@ -1020,6 +1033,8 @@
       border-top: 1px solid var(--border);
       transition: gap 0.2s;
       flex-shrink: 0;
+      width: 100%;
+      overflow-wrap: anywhere;
     }
 
     .proj-card:hover .proj-card-cta { gap: 8px; }
@@ -1091,11 +1106,14 @@
     }
 
     .proj-modal-title {
+      flex: 1;
+      min-width: 0;
       font-size: 18px;
       font-weight: 700;
       color: var(--text);
       line-height: 1.35;
       padding-right: 8px;
+      overflow-wrap: anywhere;
     }
 
     .proj-modal-close {
@@ -1242,7 +1260,9 @@
       font-size: 12.5px;
       font-weight: 600;
       color: var(--text);
-      line-height: 1.4;
+      line-height: 1.45;
+      overflow-wrap: anywhere;
+      word-break: break-word;
     }
 
     .proj-case-section {
@@ -1266,6 +1286,7 @@
       font-size: 13.5px;
       line-height: 1.7;
       color: var(--text-2);
+      overflow-wrap: anywhere;
     }
 
     .proj-case-text + .proj-case-text {
@@ -1306,6 +1327,13 @@
 
     .proj-case-table td {
       color: var(--text-2);
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      vertical-align: top;
+    }
+
+    .proj-case-table {
+      min-width: 280px;
     }
 
     .proj-pipeline {
@@ -1338,35 +1366,39 @@
 
     .proj-case-metrics {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(108px, 1fr));
       gap: 10px;
     }
 
     .proj-case-metric {
       text-align: center;
-      padding: 14px 10px;
+      padding: 14px 8px;
       background: var(--bg);
       border: 1px solid var(--border);
       border-radius: 8px;
+      min-width: 0;
     }
 
     .proj-case-metric-num {
       display: block;
-      font-size: 18px;
+      font-size: clamp(14px, 2.5vw, 18px);
       font-weight: 700;
       color: var(--accent);
       letter-spacing: -0.3px;
-      line-height: 1.1;
+      line-height: 1.15;
+      overflow-wrap: anywhere;
     }
 
     .proj-case-metric-lbl {
       display: block;
       font-size: 9px;
       font-weight: 700;
-      letter-spacing: 0.8px;
+      letter-spacing: 0.7px;
       text-transform: uppercase;
       color: var(--text-3);
       margin-top: 5px;
+      line-height: 1.25;
+      overflow-wrap: anywhere;
     }
 
     .proj-case-list {
@@ -1382,6 +1414,7 @@
       padding-left: 16px;
       position: relative;
       margin-bottom: 8px;
+      overflow-wrap: anywhere;
     }
 
     .proj-case-list li::before {
@@ -1404,6 +1437,15 @@
     @media (max-width: 1024px) {
       .proj-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .proj-case-summary {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .proj-modal-dialog {
+        width: min(960px, 100%);
+        padding: 24px 20px 20px;
       }
     }
 
@@ -1623,25 +1665,51 @@
 
       .proj-card,
       .proj-card.is-featured {
-        height: 480px;
-        min-height: 480px;
+        height: auto;
+        min-height: 460px;
+      }
+
+      .proj-card-desc-scroll {
+        max-height: 11em;
       }
 
       .proj-modal-dialog {
         padding: 20px 16px 16px;
+        max-height: min(94vh, 960px);
+      }
+
+      .proj-modal {
+        padding: 12px;
+      }
+
+      .proj-modal-title {
+        font-size: 16px;
+      }
+
+      .proj-case-summary {
+        grid-template-columns: 1fr;
+      }
+
+      .proj-case-metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .proj-pipeline {
+        max-width: none;
+      }
+
+      .proj-case-table {
+        font-size: 12px;
+      }
+
+      .proj-case-table th,
+      .proj-case-table td {
+        padding: 9px 10px;
       }
 
       .proj-modal-arrow {
         width: 32px;
         height: 32px;
-      }
-
-      .proj-case-summary {
-        grid-template-columns: 1fr 1fr;
-      }
-
-      .proj-case-metrics {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
 
       .exp-item { padding-left: 20px; padding-right: 8px; }
